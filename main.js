@@ -124,7 +124,7 @@ function calculate(){
   }
 
   // ---------- データ展開 ---------- //
-  const { myJewel, soulJewel, toneNumber, toneName, toneCatch, toneCatchL, catchcopy, actionText } = data;
+  const { myJewel, toneNumber, toneName, toneCatch, toneCatchL, catchcopy } = data;
 
   // 宝石神の説明
   const myDesc = diagnosisMessages.goddess[myJewel] ?? "";
@@ -213,17 +213,6 @@ ${toneCatchL ?? catchcopy ?? ""}</p>
   `;
 }
 
-
-  // おすすめのアクション→あなたの可能性
-  if ($("actionText")) {
-    $("actionText").innerHTML = `
-      <div class="result-section">
-　　　　<h2 class="jewel">あなたの中に眠る宝石</h2>
-        <h3 class="heading">${soulJewel}</h3>
-        <p class="desc">${actionText}</p>
-      </div>
-    `;
-  }
 
   /* BOYFRIENDS のメッセージを挿入 */
   insertBFMessage(myJewel);
