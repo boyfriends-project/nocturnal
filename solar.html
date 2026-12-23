@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+<!-- フォント読み込み -->
+
+
+<!-- Google tag (gtag.js) -->
+
+
+ <!-- 診断結果パネル -->
+
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLAR JEWEL | 織部 文 NOCTURNAL</title>
+  
+
+  
+
+<link rel="stylesheet" href="css/site.css">
+<script defer src="site.js"></script><script defer src="art.js"></script>
+<link rel="stylesheet" href="css/inner.css">
+</head>
+<body class="solar">
+<main id="inner">
+<section class="mast"><small>FREE READING</small><h1>SOLAR JEWEL</h1><p>生年月日から、あなたの宝石と守護神、心の音を読み解きます。</p></section>
+
+  
+  <!-- ロゴ -->
+  <form id="birth" class="form-section" autocomplete="off" novalidate>
+  <fieldset>
+    <legend>生年月日を入力してください</legend>
+    <div class="input-group">
+      <div class="birth-fields">
+        <label><input id="birthYear" aria-label="生まれた年（西暦4桁）" type="text" inputmode="numeric" maxlength="4" placeholder="1990" required aria-describedby="birthError">年</label>
+        <label><input id="birthMonth" aria-label="生まれた月" type="text" inputmode="numeric" maxlength="2" placeholder="05" required aria-describedby="birthError">月</label>
+        <label><input id="birthDay" aria-label="生まれた日" type="text" inputmode="numeric" maxlength="2" placeholder="12" required aria-describedby="birthError">日</label>
+      </div>
+      <button id="diagnoseBtn" type="submit">あなたの宝石を占う</button>
+    </div>
+    <p id="birthError" role="alert"></p>
+  </fieldset>
+</form>
+
+  <!-- 結果表示 ここは JS で表示を制御 -->
+  <section id="result-panel" class="result-panel hidden">
+    <div id="solarNumber"></div>
+
+  <!--<p id="toneTitle" class="tone-title"></p>
+    <p id="catchcopy" class="catchcopy"></p>-->
+
+    <div class="result-body">
+      <!-- 左：画像 -->
+      <div class="result-images">
+	<img id="soulJewelImg" alt="あなたを表す宝石" />
+        <img id="myJewelImg" alt="あなたの守護神" />
+      </div>
+
+      <!-- 右：テキスト -->
+      <div class="result-texts">
+	<p id="soulJewelText"></p>
+        <p id="myJewelText"></p>
+       
+        <!--<p id="toneText"></p>-->
+	<!--<p id="toneCopy" class="tone-copy"></p>-->
+	
+	<p id="tonePlayerText"></p>
+        
+	<p id="actionText"></p>
+      </div>
+    </div>
+  <div class="save-tools">
+      <button type="button" id="dlResult">鑑定結果を画像で保存</button>
+      <p id="saveStatus" role="status"></p>
+      <img hidden id="savedImage" alt="鑑定結果の保存用画像">
+    </div>
+  </section>
+
+<div class="share-box">
+
+<a href="tone/tones.html" class="share-btn">心の音</a>
+
+<a href="char.html" class="share-btn">神殿の案内人</a>
+
+<a href="gods.html" class="share-btn">20の守護神</a>
+
+</div>
+
+<div class="share-box">
+  <!-- X (旧Twitter) でシェア -->
+  <a id="shareX" class="share-btn" target="_blank" rel="noopener">
+    占いページをXでシェア
+  </a>
+
+
+  <a id="shareLine" class="share-btn" target="_blank" rel="noopener">
+    LINEでシェア
+  </a>
+  <a class="share-btn" href="https://www.threads.com/@oribefumi" target="_blank" rel="noopener noreferrer" aria-label="Threadsで織部 文をフォロー（織部 文｜霊視・タロット・マヤ暦）">Threadsで織部 文をフォロー ↗</a>
+</div>
+
+
+<script defer src="result-save.js"></script>
+
+
+<script src="solarData.js"></script>
+<script src="diagnosisMessages.js"></script>
+<script src="toneMessages.js"></script>
+<script src="main.js"></script>
+
+
+
+
+<!-- 推奨環境フッター -->
+  <footer class="env-note">
+　　※これはβ版です。端末によってレイアウトが少し異なる場合があります。不具合のご連絡は<a href="https://forms.gle/AH68J4ubn4tJ7Ga39">こちら</a><br>
+    ※ 推奨環境：Chrome&nbsp;80 以上／Safari&nbsp;14 以上／Edge&nbsp;79 以上／iOS&nbsp;14 以上／Android&nbsp;10 以上
+  </footer>
+
+</main>
+</body>
+</html>

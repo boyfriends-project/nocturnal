@@ -3,64 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>ダウンロードページ</title>
-<base href="https://boyfriends-project.github.io/nocturnal/">
+<title>ダウンロード特典 | 織部 文 NOCTURNAL</title>
 
-<style>
-  :root{
-    --bg:#f7f4ff; --fg:#3b2f5e; --acc:#6c5ce7; --acc2:#9b8eff;
-    --muted:#6b6b6b; --card:#ffffff; --warnBg:#fff3cd; --warnBd:#ffecb5; --warnFg:#664d03;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--fg);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto,
-      "Hiragino Kaku Gothic ProN","Noto Sans JP", sans-serif;
-  }
-  .wrap{max-width:960px;margin:auto;padding:24px}
-  h1{font-size:clamp(20px,4.5vw,28px);margin:6px 0 14px;text-align:center}
-  .lead{color:var(--muted);text-align:center;margin:0 0 16px;font-size:14px}
 
-  .note{
-    display:none;
-    background:var(--warnBg); color:var(--warnFg);
-    border:1px solid var(--warnBd); border-radius:12px;
-    padding:12px 14px; font-size:14px; margin:10px 0 18px
-  }
 
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-  .card{
-    background:var(--card); border-radius:16px; padding:18px;
-    box-shadow:0 6px 22px rgba(0,0,0,.12)
-  }
-  .card h2{margin:0 0 10px;font-size:18px}
-  .help{font-size:12px;color:var(--muted);margin-top:8px}
-
-  .row{
-display:flex;gap:10px;
-flex-wrap:wrap;
-margin-top:10px;
-}
-  .btn{
-    appearance:none; border:0; border-radius:10px; cursor:pointer;
-    background:var(--acc); color:#fff; font-weight:700;
-    padding:12px 14px; display:inline-flex; gap:.5rem; align-items:center;
-    text-decoration:none; box-shadow:0 4px 14px rgba(108,92,231,.25)
-  }
-  .btn.secondary{ background:var(--acc2) }
-  .btn:disabled{ opacity:.6; pointer-events:none }
-  .mini{ font-size:12px; color:var(--muted); margin-top:12px }
-
-  @media (max-width:480px){
-    .wrap{padding:18px}
-  }
-</style>
+<link rel="stylesheet" href="css/site.css">
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="css/inner.css">
 </head>
-<body>
-<main class="wrap">
-  <h1>ダウンロードページ</h1>
+<body class="friends_present">
+<main id="inner">
+<section class="mast"><small>SPECIAL GIFTS</small><h1>ダウンロード特典</h1></section>
+
+<div class="wrap">
+  
 
 
   <div id="lineNote" class="note" style="display:none">
@@ -75,7 +31,7 @@ margin-top:10px;
       <h2>待ち受け画像</h2>
 
       <div class="row">
-        <a id="btn-wall" class="btn">📷 Chrome / Safari で開く</a>
+        <a id="btn-wall" href="dl_wallpaper.html" class="btn"> Chrome / Safari で開く</a>
 	<a href="dl_wallpaper.html" class="btn secondary">直接開く</a>
 	<div class="help">※直接開くは、すでに外部ブラウザの場合にそのまま開きます。</div>
       </div>
@@ -85,7 +41,7 @@ margin-top:10px;
     <article class="card">
       <h2>Tone音源</h2>
       <div class="row">
-        <a id="btn-music" class="btn">🎼 Chrome / Safari で開く</a>
+        <a id="btn-music" href="dl_music.html" class="btn">🎼 Chrome / Safari で開く</a>
 	<a href="dl_music.html" class="btn secondary">直接開く</a>
         <div class="help">※LINE内ブラウザでは保存できない場合があります。</div>
 	</div>
@@ -94,9 +50,9 @@ margin-top:10px;
   </section>
 
   <p class="mini">
-📦 まとめてダウンロード（ZIP形式）では<strong>ZIP解凍アプリ</strong>が必要な場合があります。App Store / Google Play などでアプリをご準備の上、ダウンロードして下さい。
+ まとめてダウンロード（ZIP形式）では<strong>ZIP解凍アプリ</strong>が必要な場合があります。App Store / Google Play などでアプリをご準備の上、ダウンロードして下さい。
   </p>
-</main>
+</div>
 
 <script>
 (function(){
@@ -106,8 +62,8 @@ margin-top:10px;
   const isIOS = /iPhone|iPad|iPod/i.test(UA);
 
   // それぞれの遷移先（必要なら絶対URLに変更可）
-  const urlWall  = "https://boyfriends-project.github.io/nocturnal/dl_wallpaper.html";
-  const urlMusic = "https://boyfriends-project.github.io/nocturnal/dl_music.html";
+  const urlWall  = new URL("dl_wallpaper.html",location.href).href;
+  const urlMusic = new URL("dl_music.html",location.href).href;
 
   // LINE内なら注意ボックス表示
   if (isLINE) document.getElementById("lineNote").style.display = "block";
@@ -139,5 +95,6 @@ margin-top:10px;
   });
 })();
 </script>
+</main>
 </body>
 </html>

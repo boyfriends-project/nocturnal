@@ -3,178 +3,90 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>メインキャラ紹介</title>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+<title>神殿の案内人 | 織部 文 NOCTURNAL</title>
+
+
+
+
+
+<link rel="stylesheet" href="css/site.css">
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="css/inner.css">
 <style>
-  :root{
---bg:#efe9ff;
---fg:#2b2b36;
---muted:#6b6b7a;
---card:#fff;--ring:#ff6bb3
+.char .preview {
+  max-width:940px;display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.06fr);
+  align-items:center;gap:clamp(22px,3vw,46px);padding:clamp(20px,3.3vw,44px);
+  background:linear-gradient(135deg,#1d2946,#10162a 85%);border:1px solid #ac905f;
+  box-shadow:inset 0 0 0 5px #10172a,inset 0 0 0 6px #c5a46d44;
+  font-family:var(--serif);scroll-margin-top:86px;
 }
-  body{
-margin:0;
-background:var(--bg);
-color:var(--fg);
-font-family:"Zen Kaku Gothic New",system-ui,sans-serif
+.profile-art {position:relative;aspect-ratio:450/334;overflow:hidden;outline:1px solid #c5a46d;outline-offset:5px}
+.preview .poster {display:block;width:100%;height:auto;margin:0;border:0}
+.profile-index {font:12px Georgia,serif;letter-spacing:.2em;color:var(--gold);margin:0 0 19px}
+.profile-title {font-size:clamp(24px,3vw,32px);line-height:1.55}
+.profile-title rt {font-size:11px;letter-spacing:.1em}
+.profile-role {color:var(--gold);letter-spacing:.08em;font-size:15px}
+.profile-copy {text-align:left;line-height:1.95;margin:16px 0;font-size:16px}
+.profile-data {display:grid;grid-template-columns:max-content 1fr;gap:4px 20px;border-top:1px solid var(--line);padding-top:14px;margin:0;text-align:left;font-size:15px;line-height:1.7}
+.profile-data dt {color:var(--gold)}
+.profile-data dd {margin:0}
+@media(max-width:800px){
+ .char .preview {grid-template-columns:minmax(0,1fr);max-width:490px;padding:26px 20px}
+ .profile-art {width:96%;margin:auto}
+ .profile-data {gap:5px 12px;font-size:14px}
+ .profile-copy {font-size:15px}
 }
-  .wrap{
-max-width:1100px;
-margin:auto;
-padding:24px
+.guide-story {
+  max-width:940px;margin:0 auto 40px;padding:0 12px 36px;
+  background:radial-gradient(ellipse at top,#24335188,transparent 74%);
+  border-bottom:1px solid var(--line);font-family:var(--serif);
 }
-  h1{
-margin:0 0 12px;text-align:center;
-font-size:clamp(22px,3.6vw,32px)
+.guide-story .ornament {display:flex;align-items:center;gap:14px;color:var(--gold);line-height:1}
+.guide-story .ornament::before,.guide-story .ornament::after {content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#c5a46d)}
+.guide-story .ornament::after {transform:scaleX(-1)}
+.guide-story small {display:block;margin:26px 0 10px;font:clamp(11px,1.5vw,14px) Georgia,serif;letter-spacing:.2em;color:var(--gold)}
+.guide-story h2 {font-size:clamp(20px,3vw,30px);line-height:1.6;margin-bottom:20px}
+.story-break {display:none}
+.story-copy {font-size:clamp(15px,1.6vw,17px);line-height:2.1;text-wrap:balance}
+.guide-story .gold-btn {display:inline-flex;align-items:center;gap:14px;margin:24px auto 10px}
+.guide-story .serial {font-size:14px;color:var(--gold);letter-spacing:.06em}
+@media(max-width:600px){
+  .guide-story {padding-inline:6px}
+  .guide-story h2 {letter-spacing:.03em}
+  .story-break {display:inline} .story-copy {font-size:clamp(14px,4.3vw,15px)} .story-copy p+p {margin-top:12px}
 }
+</style></head>
+<body class="char">
+<main id="inner">
+<section class="mast"><small>NOCTURNAL GUIDES</small><h1>神殿の案内人</h1><div class="guide-intro"><p>NOCTURNALの世界へ、ようこそ。</p><p>あなたと宝石、そして神々をつなぐ6人の案内人をご紹介します。</p><p>現代を生きる彼らには、遠い昔、神々として世界を見守っていたという秘密があります。</p><p>占いの結果を読み解くとき、彼らがあなたをそっと導いてくれるでしょう。</p></div></section>
 
-  /* === グリッド：PCでの余白を吸収してキレイに === */
-.grid{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  max-width: 900px;   /* 好みに応じて調整 */
-  margin: 0 auto;
-}
-@media (max-width:760px){
-  .grid{ grid-template-columns: repeat(2, 1fr);
-}
-  .poster {
-    height: auto;
-    max-height: 70vh; /* 画面をはみ出さないようにする */
-  }
-}
-
-/* === カード === */
-.card{
-  background:var(--card);
-  border-radius:14px;
-  padding:12px;
-  text-align:center;
-  position: relative;
-  cursor: pointer;
-}
-/* 600x800（3:4）→ 円形トリミング。中央を活かすためobject-position中央 */
-.thumbWrap{
-  aspect-ratio:1/1;
-  border-radius:999px;
-  padding:0;
-  background:none;
-}
-  .thumb{
-width:100%;
-height:100%;
-object-fit:cover;
-border-radius:999px;
-cursor:pointer;
-background:none;
-}
-/* テキスト */
-.name{
-margin:8px 0 0;
-font-weight:700
-}
-.role{
-margin:0;
-color:var(--muted);
-font-size:12px
-}
-
-  .card[aria-selected="true"] .thumbWrap{
-   outline: none;
-}
-/* プレビュー枠：画像サイズに合わせて横幅だけ制限 */
-.preview{
-  margin:18px auto 0;
-  background:var(--card);
-  border-radius:14px;
-  padding:12px;                /* 枠を付けたいなら残す。不要なら 0 */
-  max-width: min(720px, 70vw); /* 画像実寸＋余白に近い値に抑える */
-  padding:0; background:transparent;
-}
-/* 画像は枠いっぱいで自動縮小 */
-.poster{
-  display:block;
-  width:100%;
-  aspect-ratio: 9 / 16;  /* 720×1280の比率を保持 */
-  height:auto;           /* 高さは比率から自動計算 */
-  object-fit: contain;   /* 画像を切らない */
-  border-radius:10px;
-  max-height:80vh;       /* 画面より長すぎるのを防止（PCで有効） */
-  margin-inline:auto;
-}
-/* === ボタン === */
-.dlBtn{
-  appearance:none;
-  border-radius:8px;
-  padding:10px 14px;
-  background:#c4a3ff;
-  color:#fff;
-  font-weight:700;
-  text-decoration:none;
-  display:inline-flex;
-  gap:5px;
-  align-items:center
-}
-p { text-align: center;
-}
-/* カード全体で選択表示（角丸に沿う） */
-.card{
-  position: relative;
-  cursor: pointer;            /* カード全体がクリックできる */
-}
-
-
-/* キーボード操作の見やすさ */
-.card:focus-visible{
-  outline: 3px solid var(--ring);
-  outline-offset: 2px;
-  box-shadow: none; /* 重複を避ける */
-}
-
-/* 画像側のカーソルは不要 */
-.thumb{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  border-radius:999px;
-  background:none;
-  cursor: default; /* 画像自体はクリック感を消す（カード全体がクリック） */
-}
-
-</style>
-
-<base href="https://boyfriends-project.github.io/nocturnal/">
-
-</head>
-<body>
-<main class="wrap">
-  <h1>メインキャラ紹介</h1>
+<div class="wrap">
+  
 
   <!-- サムネグリッド -->
   <div id="grid" class="grid" role="list"></div>
 
   <!-- 1枚だけ表示するプレビュー（初期は水無月） -->
   <section class="preview">
-    <img id="poster" class="poster" alt="皆月レオナのプロフィール画像" loading="lazy">
+    <div class="profile-art"><img id="poster" class="poster" alt="" width="1350" height="1002"></div>
+    <div id="biography" aria-live="polite" aria-atomic="true"></div>
   </section>
-</main>
+</div>
 
 <script>
 (() => {
   // パス（調整してね）
   const THUMBS = "./images/main/thumbs";     // 円形サムネ
-  const POSTERS = "./images/main/posters";   // 750x1080 など大きい画像
+  const POSTERS = "./images/main/guides";
 
   // 6人分
   const C = [
-    { id:"reona", name:"水無月 玲於奈", role:"高校生・占い師",  thumb:"minazuki.webp",  poster:"minazuki_750x1080.webp" },
-    { id:"akira", name:"朝霧 豪", role:"カフェ＆バーのマスター",        thumb:"asagiri.webp",  poster:"asagiri_750x1080.webp" },
-    { id:"sora",  name:"有栖川 聖",   role:"音楽講師",          thumb:"arisugawa.webp",   poster:"arisugawa_750x1080.webp" },
-    { id:"shin",  name:"二ノ宮 翔太",   role:"アイドル",        thumb:"ninomiya.webp",   poster:"ninomiya_750x1080.webp" },
-    { id:"haru",  name:"柊 晶",   role:"ゲームデザイナー",          thumb:"hiiragi.webp",   poster:"hiiragi_750x1080.webp" },
-    { id:"ryu",   name:"金城 烈", role:"カリスマ社長",    thumb:"kaneshiro.webp",    poster:"kaneshiro_750x1080.webp" },
+    { id:"reona", name:"水無月 玲於奈", role:"高校生・占い師",  thumb:"minazuki.webp",  poster:"minazuki.webp" },
+    { id:"akira", name:"朝霧 豪", role:"カフェ＆バーのマスター",        thumb:"asagiri.webp",  poster:"asagiri.webp" },
+    { id:"sora",  name:"有栖川 聖",   role:"音楽講師",          thumb:"arisugawa.webp",   poster:"arisugawa.webp" },
+    { id:"shin",  name:"二ノ宮 翔太",   role:"アイドル",        thumb:"ninomiya.webp",   poster:"ninomiya.webp" },
+    { id:"haru",  name:"柊 晶",   role:"ゲームデザイナー",          thumb:"hiiragi.webp",   poster:"hiiragi.webp" },
+    { id:"ryu",   name:"金城 烈", role:"カリスマ社長",    thumb:"kaneshiro.webp",    poster:"kaneshiro.webp" },
   ];
 
   const grid = document.getElementById("grid");
@@ -191,10 +103,10 @@ p { text-align: center;
     card.tabIndex = 0; // キーボード選択可
     card.dataset.id = p.id;
     card.dataset.poster = `${POSTERS}/${p.poster}`;
-    card.dataset.alt = `${p.name}のプロフィール画像`;
+
     card.innerHTML = `
       <div class="thumbWrap">
-        <img class="thumb" src="${THUMBS}/${p.thumb}" alt="${p.name}" loading="lazy">
+        <span class="portrait-ring"><img class="thumb" src="${THUMBS}/${p.thumb}" alt="${p.name}" loading="lazy"></span>
       </div>
       <p class="name">${p.name}</p>
       <p class="role">${p.role}</p>
@@ -203,15 +115,41 @@ p { text-align: center;
     grid.appendChild(card);
   });
 
- // 初期プレビュー
-  poster.src = grid.querySelector(".card")?.dataset.poster || "";
-  poster.alt = grid.querySelector(".card")?.dataset.alt || "";
+  const details = {
+    reona: ['みなづき','れおな','幼い頃から喪失を経験し、人の痛みに敏感。天然で少し抜けているが、笑顔は不思議と心を軽くする。密かに歌で人を癒す夢を抱く。','3月6日',42,'セレナイト','3 エクスパンサ −広がり−','A',175],
+    akira: ['あさぎり','ごう','元バンドのドラマー。水無月を支えてきた兄貴分。涙もろい一面を持ち、温かな笑顔で人をつなぐ居場所を守っている。','3月28日',101,'ルビー','10 テンプレア −調律−','O',181],
+    sora: ['ありすがわ','ひじり','名門に生まれた元天才指揮者。冷静で上品だが、心を許すと驚くほど甘い。知的な瞳の奥には静かな情熱が燃えている。','12月31日',63,'サファイア','11 リベリア −解放−','A',185],
+    shin: ['にのみや','しょうた','天性のオーラと甘えん坊な性格で誰からも愛される存在。わがままに振り回しても憎めず、甘えた笑顔で守りたくなる天才。','6月15日',248,'トパーズ','1 アウロラ −夜明け−','B',172],
+    haru: ['ひいらぎ','あきら','感性豊かで、心を色や形で捉える才能を持つ。優しい笑みの裏には強い独占欲が潜み、愛の重さが心を離さない。','11月21日',85,'ガーネット','7 ミスティア −神秘−','AB',178],
+    ryu: ['かねしろ','れつ','複数の会社を率いる実力者。強引で俺様気質だが、努力家でもある。飴と鞭の使い分けが上手い。','8月22日',136,'タイガーアイ','6 エクイリア −調和−','B',183]
+  };
 
+  function showProfile(card) {
+    const index = C.findIndex(p => p.id === card.dataset.id);
+    const person = C[index];
+    const [family,given] = person.name.split(' ');
+    const [kana,reading,copy,birthday,cycle,jewel,tone,blood,height] = details[person.id];
+    poster.src = card.dataset.poster;
+    poster.alt = person.name;
+    document.getElementById('biography').innerHTML = `
+      <p class="profile-index">PROFILE　◇　0${index+1}</p>
+      <h2 class="profile-title"><ruby>${family}<rt>${kana}</rt></ruby> <ruby>${given}<rt>${reading}</rt></ruby></h2>
+      <p class="profile-role">${person.role}</p>
+      <p class="profile-copy">${copy}</p>
+      <dl class="profile-data">
+        <dt>誕生日</dt><dd>${birthday}</dd>
+        <dt>ジュエルサイクル</dt><dd>第${cycle}番目の生まれ</dd>
+        <dt>宝石</dt><dd>${jewel}</dd>
+        <dt>Tone</dt><dd>${tone}</dd>
+        <dt>血液型</dt><dd>${blood}型</dd>
+        <dt>身長</dt><dd>${height}cm</dd>
+      </dl>`;
+  }
+  showProfile(grid.firstElementChild);
  // 共通：選択処理
   function selectCard(card){
     if(!card) return;
-    poster.src = card.dataset.poster;
-    poster.alt = card.dataset.alt;
+    showProfile(card);
     grid.querySelectorAll(".card[aria-selected]").forEach(c=>c.removeAttribute("aria-selected"));
     card.setAttribute("aria-selected","true");
     document.querySelector(".preview")?.scrollIntoView({behavior:"smooth", block:"start"});
@@ -233,10 +171,24 @@ p { text-align: center;
   });
 })();
 </script>
-
+<section class="guide-story" aria-labelledby="story-title">
+  <div class="ornament" aria-hidden="true">✧</div>
+  <small lang="en">BEYOND THE SANCTUARY</small>
+  <h2 id="story-title">神殿の外で紡がれる物語</h2>
+  <div class="story-copy">
+    <p>あなたを導く6人にも、<br class="story-break">それぞれの人生があり、恋があります。</p>
+    <p>神殿を離れた彼らは、<br class="story-break">どんな日々を過ごしているのでしょうか。</p>
+    <p>もう一つの世界で紡がれる、<br class="story-break">彼らの恋の物語をお楽しみください。</p>
+  </div>
+  <a class="gold-btn" href="https://note.com/koi_world" target="_blank" rel="noopener noreferrer" aria-label="恋する世界の設計室（noteを別タブで開く）">恋する世界の設計室
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4H3v13h13v-6M9 11l8-8m-6 0h6v6"/></svg>
+  </a>
+  <p class="serial">水無月 玲於奈の物語を連載中</p>
+</section>
 <p>
   <a class="dlBtn" href="./index.html">← サイトトップへ戻る</a>
 
 </p>
+</main>
 </body>
 </html>

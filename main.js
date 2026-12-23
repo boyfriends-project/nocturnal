@@ -1,6 +1,6 @@
-import { solarData } from "./solarData.js";
-import { diagnosisMessages } from "./diagnosisMessages.js";
-import { toneMessages } from "./toneMessages.js";
+
+
+
 
 // ============================================
 //  SolarJewel – main.js  (rev.14  2025‑07‑12)
@@ -28,11 +28,11 @@ const jewelToBF = {
   インカローズ: { name: "朝霧", image: "bf_asagiri.png", line: "【朝霧】この占いじゃあ、お前の輝きを示す宝石と、その宝石に響き合う「心の音（Tone）」が分かるんだ。<br>Toneってのは、お前が生まれた時から持ってる使命や役割を表す音楽だぜ。<br>宝石には神が宿ってて、「ジュエルサイクル」って呼ばれる周期で日替わりで世界を巡ってるんだ。<br>―おぉ、どうやらお前の宝石は、俺と同じ赤色らしいな！" },
   レッドカーネリアン: { name: "朝霧", image: "bf_asagiri.png", line: "【朝霧】この占いじゃあ、お前の輝きを示す宝石と、その宝石に響き合う「心の音（Tone）」が分かるんだ。<br>Toneってのは、お前が生まれた時から持ってる使命や役割を表す音楽だぜ。<br>宝石には神が宿ってて、「ジュエルサイクル」って呼ばれる周期で日替わりで世界を巡ってるんだ。<br>―おぉ、どうやらお前の宝石は、俺と同じ赤色らしいな！" },
 
-  アンバー: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって💗<br>―へぇ、キミの宝石はボクと同じ黄色なんだね！" },
-  トパーズ: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって💗<br>―わぁ！キミの宝石はボクと同じ宝石！！おそろいだね✨" },
-  イエローカルサイト: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって💗<br>―へぇ、キミの宝石はボクと同じ黄色なんだね！" },
-  タイガーアイ: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって💗<br>―へぇ、キミの宝石はボクと同じ黄色なんだね！" },
-  シトリン: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって💗<br>―へぇ、キミの宝石はボクと同じ黄色なんだね！" },
+  アンバー: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって<br>―へぇ、キミの宝石はボクと同じ黄色なんだね！" },
+  トパーズ: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって<br>―わぁ！キミの宝石はボクと同じ宝石！！おそろいだね" },
+  イエローカルサイト: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって<br>―へぇ、キミの宝石はボクと同じ黄色なんだね！" },
+  タイガーアイ: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって<br>―へぇ、キミの宝石はボクと同じ黄色なんだね！" },
+  シトリン: { name: "二ノ宮", image: "bf_ninomiya.png", line: "【二ノ宮】この占いでは、キミの輝きを示す宝石と、その宝石と響き合う「心の音（Tone）」が分かるんだよ♪<br>Toneは、キミが生まれた日に授かった使命や役割を奏でる音楽なんだ。<br>宝石には神々が宿っていて、「ジュエルサイクル」と呼ばれる周期で日ごとに世界を巡ってるんだって<br>―へぇ、キミの宝石はボクと同じ黄色なんだね！" },
 };
 
 
@@ -52,8 +52,8 @@ function insertBFMessage(myJewel) {
   
   section.innerHTML = `
 <div class="bf-row">
-    <img src="./images/${bf.image}" loading="lazy" class="bf-voice-img" alt="${bf.name}">
-    <p class="bf-line-text">${bf.line}</p>
+    <span class="portrait-ring"><img src="./images/${bf.image}" loading="lazy" class="bf-voice-img" alt="${bf.name}"></span>
+    <div><p class="guide-label">神殿の案内人</p><p class="bf-line-text">${bf.line}</p></div>
 </div>
   `;
 
@@ -70,24 +70,54 @@ const panel = document.getElementById("result-panel");
 const $ = id => document.getElementById(id);
 
 window.addEventListener("DOMContentLoaded", () => {
-  const btn = $("diagnoseBtn");
-  if (btn) btn.addEventListener("click", calculate);
+  const form = $("birth");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    calculate();
+  });
+  form.addEventListener("input", () => {
+    $("birthError").textContent = "";
+    form.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+  });
 });
 window.calculate = calculate;
 
+// SOLAR JEWEL：1910年1月1日をKIN250とし、うるう日を含めて数える。
+function calculateKin(dateString) {
+  if (!/^\d{4,}-\d{2}-\d{2}$/.test(dateString)) return null;
+  const [year, month, day] = dateString.split("-").map(Number);
+  const base = Date.UTC(1910, 0, 1);
+  const target = new Date(0);
+  // 西暦1～99年が1900年代に変換されないよう年を直接指定する。
+  target.setUTCFullYear(year, month - 1, day);
+  if (year < 1 || target.getUTCFullYear() !== year ||
+      target.getUTCMonth() !== month - 1 || target.getUTCDate() !== day) return null;
+
+  const days = (target.getTime() - base) / 86400000;
+  const mod = (n, m) => ((n % m) + m) % m;
+  return mod(249 + days, 260) + 1;
+}
+
 function calculate(){
   // ---------- 入力取得 ---------- //
-  const birthStr = $("birth")?.value;
-  if(!birthStr){ 
-    alert("日付を入力してください。" ); 
-    return; 
-  }
-
-  // ---------- Kin 計算 ---------- //
-  const birth = new Date(birthStr);
-  const base  = new Date("1910-01-01");
-  const kin   = ((63 - 1 + Math.floor((birth-base)/864e5)) % 260) + 1;
-  const data  = solarData[kin-1];
+  const fields = [$("birthYear"), $("birthMonth"), $("birthDay")];
+  const invalid = (i, text) => {
+    $("birthError").textContent = text;
+    fields[i].setAttribute("aria-invalid", "true");
+    fields[i].focus();
+    fields[i].select();
+  };
+  const [year, month, day] = fields.map(field => {
+    field.value = field.value.trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+    return field.value;
+  });
+  if (!/^\d{4}$/.test(year) || +year === 0) return invalid(0, "年は西暦4桁で入力してください。");
+  if (!/^\d{1,2}$/.test(month) || +month < 1 || +month > 12) return invalid(1, "月は1〜12の数字で入力してください。");
+  if (!/^\d{1,2}$/.test(day) || +day < 1 || +day > 31) return invalid(2, "日は1〜31の数字で入力してください。");
+  const kin = calculateKin([year, month.padStart(2, "0"), day.padStart(2, "0")].join("-"));
+  if (kin === null) return invalid(2, "存在しない日付です。生年月日をご確認ください。");
+  $("birthError").textContent = "";
+  const data = solarData[kin - 1];
   if(!data){ 
     alert("診断データが見つかりません"); 
     return; 
@@ -113,9 +143,9 @@ function calculate(){
 
   if ($("solarNumber")) {
     $("solarNumber").innerHTML = `
-　　　<div class="tone-main">💎あなたを表す宝石：${myJewel}</div>
-      <div class="tone-main">💗心の音(Tone)：${toneName} ♬ ${toneCatch} </div>
-      <div class="tone-lead">💫ジュエルサイクル：第${kin}番目の生まれ</div>    
+<div class="tone-main">あなたを表す宝石：${myJewel}</div>
+      <div class="tone-main">心の音(Tone)：${toneName} ♬ ${toneCatch} </div>
+      <div class="tone-lead">ジュエルサイクル：第${kin}番目の生まれ</div>    
     `;
   }
 
@@ -128,23 +158,18 @@ if ($("soulJewelImg")) {
  // マイクリスタル → 女神画像
   if ($("myJewelImg")) {
     $("myJewelImg").setAttribute("src", `./images/god/${myJewel}神.webp`);
-    $("myJewelImg").setAttribute("loading", "lazy"); // ← 遅延読み込みを追加
+    $("myJewelImg").setAttribute("loading", "lazy");
+    solarArtwork($("soulJewelImg"), myJewel, false);
+    solarArtwork($("myJewelImg"), myJewel); // ← 遅延読み込みを追加
   }
 
-  // 銀河の音プレイヤー設定
-  if ($("toneAudioSource")) {
-    $("toneAudioSource").src = `./audio/tone${toneNumber}.mp3`;
-  }
-  if ($("tonePlayer")) {
-    $("tonePlayer").load(); // 新しい音源を読み込み
-  }
-
+  $("tonePlayer")?.pause();
 
   // あなたについて（常にmyJewel基準）
   if ($("soulJewelText")) { 
     $("soulJewelText").innerHTML = `
       <div class="result-section">
-        <p class="jewel">💎あなたについて💎</p>
+        <p class="jewel">あなたについて</p>
         <p class="heading">人生全般</p>
         <p class="desc">${life}</p>
         
@@ -163,7 +188,7 @@ if ($("soulJewelImg")) {
   if ($("myJewelText")) { 
     $("myJewelText").innerHTML = `
       <div class="result-section">
-        <p class="jewel">💗あなたの守護神について💗</p>
+        <p class="jewel">あなたの守護神について</p>
         <p class="heading">${myJewel}の神話</p>
         <p class="desc">${myDesc}</p>
       </div>
@@ -174,15 +199,16 @@ if ($("soulJewelImg")) {
 if ($("tonePlayerText")) {
   $("tonePlayerText").innerHTML = `
     <div class="result-section">
-      <p class="jewel">🎶あなたのTone（トーン）🎶</p>
+      <p class="jewel">あなたのTone（トーン）</p>
       <p class="heading">Tone.${toneNumber} ${toneName} ♬ ${toneCatch}</p>
 <p>宝石と守護神に共鳴するとき、あなたの心はこんな旋律を奏でます。<br>これは人生全般でのあなたの使命・役割を表しています。その旋律は―<br><br>
 ${toneCatchL ?? catchcopy ?? ""}</p>
 
-      <audio id="tonePlayer" controls preload="none" controlslist="nodownload noplaybackrate nofullscreen">
-        <source id="toneAudioSource" src="./audio/tone${toneNumber}.mp3" type="audio/mp3" />
+      <audio id="tonePlayer" controls preload="none" aria-label="${toneName}を再生">
+        <source id="toneAudioSource" src="./audio/tone${toneNumber}.mp3" type="audio/mpeg" />
         お使いのブラウザでは音声プレーヤーがご利用いただけません。
       </audio>
+      <div class="music-links"><a class="dlBtn" href="./audio/tone${toneNumber}.mp3" download>MP3ダウンロード</a><a href="disclaimer.html#music-terms">配布音源 利用規約</a></div>
     </div>
   `;
 }
@@ -192,7 +218,7 @@ ${toneCatchL ?? catchcopy ?? ""}</p>
   if ($("actionText")) {
     $("actionText").innerHTML = `
       <div class="result-section">
-　　　　<p class="jewel">✨あなたの中に眠る宝石✨</p>
+　　　　<p class="jewel">あなたの中に眠る宝石</p>
         <p class="heading">${soulJewel}</p>
         <p class="desc">${actionText}</p>
       </div>
@@ -201,32 +227,6 @@ ${toneCatchL ?? catchcopy ?? ""}</p>
 
   /* BOYFRIENDS のメッセージを挿入 */
   insertBFMessage(myJewel);
+  $("result-panel").scrollIntoView({block:"start"});
 }
-
-/* -------------------------------------------
-   以降は PNG 保存用ハンドラ
-   （★★ calculate() の外に置く ★★）
--------------------------------------------- */
-
-
-// --- PNG 保存ボタン（存在するページだけで有効化） ---
-const dlBtn = document.getElementById('dlResult');
-if (dlBtn) {
-  dlBtn.addEventListener('click', () => {
-    const target = document.getElementById('result-panel');
-    if (!target) return;
-
-    const originalBackground = target.style.background;
-    target.style.background = "#dae1fe";
-
-    html2canvas(target, { scrollY: -window.scrollY }).then(canvas => {
-      const link = document.createElement('a');
-      link.download = 'BFS_診断結果.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      target.style.background = originalBackground;
-    });
-  });
-}
-
 

@@ -1,4 +1,4 @@
-export const solarData = [
+const solarData = [
 { kin: 1, myJewel: "ルビー", soulJewel: "ルビー", toneNumber: 1, toneName: "アウロラ", toneCatch: "夜明け", toneCatchL: "新しい物語を始める旋律<br>あなたは常に始まりの火を灯し、人々に希望の第一歩を示す役割を持っています。", actionText: "どちらにも同じ宝石を持つあなたは、純度の高い生命エネルギーを秘めています。<br>一貫した人生テーマを持ち、愛や情熱で周囲を動かしていく力強い存在です。" },
 { kin: 2, myJewel: "セレナイト", soulJewel: "ルビー", toneNumber: 2, toneName: "ヴァリオン", toneCatch: "チャレンジ", toneCatchL: "対立の中から真実を見つける旋律<br>あなたはぶつかり合いを恐れず、その中から新しい価値や道を切り拓く存在です。", actionText: "あなたの中には、情熱と家族や大事な人を深く包み込むような母性エネルギーが秘められています。" },
 { kin: 3, myJewel: "サファイア", soulJewel: "ルビー", toneNumber: 3, toneName: "エクスパンサ", toneCatch: "広がり", toneCatchL: "勢いと流れを生み出す旋律<br>あなたが動くことで周囲は活性化し、大きなうねりが広がっていきます。", actionText: "あなたの中には、情熱と家族や大事な人を深く包み込むような母性エネルギーが秘められています。" },

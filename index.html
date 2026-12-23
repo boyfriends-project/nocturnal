@@ -1,190 +1,73 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>織部文 | NOCTURNAL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f0e9dd;background:radial-gradient(ellipse at 68% 82%,#352c50,transparent 52%),#0c1224;font:16px/1.8 'Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.07em}button,a{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit;text-decoration:none}button{border:0;background:none;padding:0}button:hover,a:hover{color:#ffe4ae}header,nav,.brand,footer{display:flex;align-items:center;justify-content:space-between}header{padding:0 5%;height:74px;border-bottom:1px solid #c5a46d66;background:#080f20;position:relative;z-index:3}.brand{color:#e5cfa5;font-size:21px;gap:14px;letter-spacing:.18em}.brand span{font:16px Georgia;letter-spacing:.19em;border-left:1px solid #ab936b;padding-left:16px}nav{gap:clamp(16px,2.6vw,52px);font-size:14px}#toggle{display:none}
+.hero{position:relative;height:clamp(465px,41vw,815px);background:linear-gradient(transparent 74%,#0c1224),url(assets/night.webp) center/cover}
+.intro{position:absolute;width:54%;right:4%;top:54%;transform:translateY(-50%);text-align:center;text-shadow:0 2px 10px #020619}
+h1,h2,h3,p{margin:0;font-weight:400}.sigil{color:#e5cfa5;display:flex;align-items:center;justify-content:center;gap:15px;font:23px Georgia}.sigil:before,.sigil:after{content:'';width:85px;height:1px;background:linear-gradient(90deg,transparent,#c5a46d)}.sigil:after{transform:rotate(180deg)}
+h1{font:clamp(38px,4.4vw,94px)/1.35 Georgia;letter-spacing:.155em;color:#efd8ae;padding-left:.155em}.intro p{font-size:clamp(20px,1.85vw,36px);letter-spacing:.16em;line-height:1.7;margin:12px 0 24px}.cta{display:inline-block;border:1px solid #c5a46d;background:#0c1224c9;padding:11px 26px;font-size:15px;box-shadow:inset 0 0 0 4px #11172b,inset 0 0 0 5px #c5a46d44;transition:.3s}.cta:hover,.tile:hover{box-shadow:0 0 24px #e5cfa533}.cta:after{content:'⟶';color:#e5cfa5;margin-left:24px}
+main,footer{width:min(92%,1440px);margin:auto}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.3vw;margin-top:-3vw;position:relative}.tile{background:#c5a46d;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);padding:1px;transition:.3s}.tile:hover{transform:translateY(-5px);background:#ffdf96}.in{display:block;background:linear-gradient(#18223b,#090f20);clip-path:inherit;height:100%;padding-bottom:13px}.tile img{width:100%;aspect-ratio:1.59;object-fit:cover;display:block;mask-image:linear-gradient(black 75%,transparent)}.tile b{display:block;font-weight:400;font-size:clamp(16px,1.44vw,24px);margin:6px 0}.tile small{font:clamp(12px,.95vw,16px) 'Yu Gothic',sans-serif;letter-spacing:.02em;color:#d3cde0}.tile i{display:block;font:22px Georgia;color:#e5cfa5;margin-top:12px}
+.read{position:relative;text-align:center;border:1px solid #c5a46da8;margin:54px auto 36px;padding:32px 10px;background:linear-gradient(90deg,#080e1c55,#0c1224 35%,#10152c 65%,#14192c66),url(assets/night.webp) left bottom/70% auto no-repeat,url(assets/0.webp) right center/45% auto no-repeat;outline:1px solid #c5a46d55;outline-offset:-8px}.read h2{font-size:clamp(23px,2.1vw,36px);letter-spacing:.16em}.read p{margin:5px 0 18px;color:#e5cfa5}.bio{display:block;margin:18px auto 0;font-size:14px;text-decoration:underline;text-underline-offset:6px}footer{padding:34px 0;font-size:13px;color:#d8c5a9}
+dialog{border:1px solid #c5a46d;background:#10182e;color:#f0e9dd;width:min(92%,530px);padding:44px 28px 30px;text-align:center}dialog::backdrop{background:#040816d9}dialog img{width:100%;max-height:220px;object-fit:cover}dialog p{font:16px/2 'Yu Gothic',sans-serif;text-align:left;margin:15px 0}dialog h2{color:#e5cfa5}dialog button{position:absolute;right:12px;top:0;font-size:26px}audio{max-width:100%}
+@media(max-width:960px){#toggle{display:block;font-size:23px}nav{display:none}nav.open{display:grid;position:absolute;right:0;top:100%;width:100%;padding:25px;background:#0c1224;gap:22px}.grid{grid-template-columns:repeat(3,1fr)}.intro{right:2%}}
+@media(max-width:700px){header{height:60px}.brand{font-size:17px;gap:10px}.brand span{font-size:13px;padding-left:10px}.hero{height:auto;background:linear-gradient(transparent 42vw,#0c1224 77vw),url(assets/night.webp) 18% top/auto 79vw no-repeat;padding:57vw 0 34px}.intro{position:static;transform:none;width:100%}h1{font-size:9.2vw}.intro p{font-size:18px;margin:10px 0 20px}.grid{margin:0;grid-template-columns:1fr 1fr;gap:13px}.tile:last-child{grid-column:1/-1}.tile:last-child img{height:120px}.read{margin:30px auto;background-size:auto,100% auto,100% auto;background-image:linear-gradient(#081023ab,#0c1224ef),url(assets/night.webp)}.tile small{font-size:11.5px}.read p{font-size:14px}footer{font-size:11px}.cta{font-size:14px}.tile b{letter-spacing:.025em}}
+.tile{text-align:center}.bio{width:fit-content}
+/* むすびーの */
+#musubiino {
+  --brass:#c5a46d;
+  display:grid;grid-template-columns: clamp(190px,21vw,264px) minmax(0,560px);justify-content:center;column-gap:clamp(32px,5vw,76px);grid-template-rows:auto auto;align-items:center;
+  margin:0 auto 36px;padding:clamp(30px,2.6vw,40px) 5%;
+  border:1px solid #c5a46da8;outline:1px solid #c5a46d55;outline-offset:-8px;
+  background:linear-gradient(113deg,#1b2741,#101a30 48%,#101526);
+}
+.craft-name{text-align:center;align-self:end;padding:0 0 15px}
+.craft-name small{font:13px Georgia,serif;letter-spacing:.24em;color:#e5cfa5}
+.craft-name h2{font-size:clamp(30px,3vw,46px);letter-spacing:.15em;margin:10px 0 0;line-height:1.45}
+.craft-copy{align-self:start;text-align:center;line-height:1.9;letter-spacing:.04em}
+.craft-copy p{max-width:36em;margin-inline:auto;text-wrap:balance;word-break:auto-phrase}
+.craft-copy .craft-tag{color:#e5cfa5;font-size:clamp(19px,1.65vw,27px);letter-spacing:.08em;line-height:1.65;margin-bottom:17px}
+.craft-shops{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.craft-shops a:not([href]){display:none}
+.craft-shops a{margin-top:18px;font-size:14px;padding:12px 16px}
+.craft-shops a:after{margin-left:12px}
+.craft-logo{display:block;width:min(80%,188px);height:auto;margin:14px auto 0;outline:1px solid #c5a46d;outline-offset:4px}
+.craft-photo{width:100%;max-width:264px;justify-self:center;height:auto;display:block;grid-row:1/3;outline:1px solid var(--brass);outline-offset:5px}
 
-<!-- フォント読み込み -->
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-587TGTD330"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-587TGTD330');
-</script>
-
- <!-- 診断結果パネル -->
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>心の音を聴く占い✦Nocturnal</title>
-  <link rel="stylesheet" href="./css/style.css" />
-
-  <base href="https://boyfriends-project.github.io/nocturnal/">
-
-</head>
-<body>
-  
-  <!-- ロゴ -->
-  <header class="title-section">
-    <img src="title.png" loading="lazy" alt="NOCTURNALロゴ" class="title-logo" />
-	<h1 class="visually-hidden">“心の音”を聴く《クリスタル占い》NOCTURNAL</h1>
-  </header>
-
-<!-- ヒーローセクション -->
-  <section class="hero-image">
-      <img src="top.webp"  loading="lazy" alt="宝石帯" class="hero-img" />
- <div class="hero-inner">
-<!-- ヒーロー下に出すテキスト類などがあるならここに入れる -->
-<p><b>個性豊かなBOYFRIENDSがあなたを導きます</b></p>
- </div>
-  </section>
-
-  <!-- 入力フォーム -->
-  <section class="form-section">
-    <label for="birth">👇生年月日を選んでね🔮</label>
-
-<div class="input-group">
-    <input type="date" id="birth" />
-    <button id="diagnoseBtn">調べる</button>
+@media(max-width:900px){
+ #musubiino{grid-template-columns:1fr;justify-items:center;gap:22px;padding:30px 7%}
+ #musubiino .craft-name{padding:0;grid-row:1;width:100%}
+ .craft-copy{padding:0;border:0;font-size:15px;max-width:35em;text-align:left}
+ .craft-copy .craft-tag{text-align:center;font-size:clamp(15px,4.55vw,21px);letter-spacing:.02em}
+ .craft-name small{font-size:12px;letter-spacing:.18em}
+ .craft-shops{justify-content:center;gap:0 12px}
+ .craft-photo{grid-row:auto;max-width:clamp(156px,49vw,220px)}
+}
+</style>
+<link rel="stylesheet" href="css/site.css">
+<script defer src="site.js"></script>
+</head><body>
+<div class="hero"><div class="intro"><div class="sigil">✧ ☽ ✧</div><h1>NOCTURNAL</h1><p>星と神々の叡智に触れ、<br>自分自身に還る場所。</p><a class="cta" href="solar.html">無料で宝石を占う</a></div></div>
+<main><div class="grid"><a class="tile" href="maya.html"><span class="in"><img src="assets/0.webp" alt=""><b>古代マヤ暦の叡智</b><small>時間に宿る意味を知る</small><i>⟶</i></span></a>
+<a class="tile" href="solar.html"><span class="in"><img src="assets/1.webp" alt=""><b>SOLAR JEWEL</b><small>あなたを表す宝石を知る</small><i>⟶</i></span></a>
+<a class="tile" href="gods.html"><span class="in"><img src="assets/god.webp" alt=""><b>20の守護神</b><small>宝石を守る神々に出会う</small><i>⟶</i></span></a>
+<a class="tile" href="char.html"><span class="in"><img src="assets/2.webp" alt=""><b>神殿の案内人</b><small>あなたを導く6人に出会う</small><i>⟶</i></span></a>
+<a class="tile" href="tone/tones.html"><span class="in"><img src="assets/3.webp" alt=""><b>心の音</b><small>あなたの内なる旋律を聴く</small><i>⟶</i></span></a></div><section class="read" id="reading"><h2>織部 文のリーディング</h2><p>あなたの人生に、新たな視点を。</p><a class="cta" href="reading.html">鑑定について</a><a class="bio" href="profile.html">織部 文について</a></section>
+<section id="musubiino" aria-labelledby="craft-title">
+  <img class="craft-photo" src="assets/musubiino-work.webp" alt="白い水引を幾重にも結んだ花と緑の葉" loading="lazy">
+  <div class="craft-name">
+    <small lang="en">HANDCRAFTED ART</small>
+    <h2 id="craft-title"><img class="craft-logo" src="assets/musubiino-logo.webp" alt="むすびーの（musubiino）" loading="lazy"></h2>
+  </div>
+  <div class="craft-copy">
+    <p class="craft-tag">結びに想いを、暮らしに彩りを。</p>
+    <p>日本の伝統文化である水引を、現代の暮らしに。</p>
+    <p>織部 文が手掛ける、水引のハンドメイドブランドです。</p>
+    <p>一筋一筋に想いを込めて結んだ花や装飾品、暮らしを彩る小物などをお届けします。</p>
+    <!-- 各販売先のURLが確定したら該当のaタグにhrefを追加すると表示されます -->
+    <div class="craft-shops">
+      <a class="cta">メルカリで作品を見る</a>
+      <a class="cta">Creemaで作品を見る</a>
+    </div>
   </div>
 </section>
-
-  <!-- 結果表示 ここは JS で表示を制御 -->
-  <section id="result-panel" class="result-panel hidden">
-    <div id="solarNumber"></div>
-
-  <!--<p id="toneTitle" class="tone-title"></p>
-    <p id="catchcopy" class="catchcopy"></p>-->
-
-    <div class="result-body">
-      <!-- 左：画像 -->
-      <div class="result-images">
-	<img id="soulJewelImg" alt="ソウルジュエルの画像" />
-        <img id="myJewelImg" alt="マイジュエルの画像" />
-      </div>
-
-      <!-- 右：テキスト -->
-      <div class="result-texts">
-	<p id="soulJewelText"></p>
-        <p id="myJewelText"></p>
-       
-        <!--<p id="toneText"></p>-->
-	<!--<p id="toneCopy" class="tone-copy"></p>-->
-	
-	<p id="tonePlayerText"></p>
-        
-	<p id="actionText"></p>
-      </div>
-    </div>
-  </section>
-
-
-<!-- 診断結果を保存 -->
-<div class="share-box">
-
-<a href="tone/tones.html" class="share-btn">🎶Tone 音楽室</a>
-
-<a href="char.html" class="share-btn">💗キャラ紹介</a>
-
-<a href="gods.html" class="share-btn">💎守護神一覧</a>
-
-</div>
-
-<!-- LINE特典バナー -->
-<a class="promoBanner"
-   href="https://lin.ee/j2byiZf" target="_blank" rel="noopener"
-   aria-label="公式LINE限定特典：守護神の待ち受け＆心の音フル音源を無料でプレゼント">
-
-  <picture>
-    <!-- WebP（推奨） -->
-    <source
-      type="image/webp"
-      src="images/banners/line_friend.webp"
-      sizes="(max-width: 768px) 92vw, 1100px">
-    <!-- PNG/JPG フォールバック -->
-    <img
-      src="images/banners/line_friend.jpg"
-      width="1200" height="300"
-      alt="公式LINE限定プレゼント｜守護神の待ち受け画像＆心の音（Tone）フル音源がもらえる"
-      loading="eager" decoding="async">
-  </picture>
-</a>
-
-<div class="share-box">
-<!-- LINE 友だち追加 -->
-  <a class="share-btn"
-     href="https://lin.ee/j2byiZf"
-     target="_blank" rel="noopener">LINE友だち追加</a>
-
- <!-- X (旧Twitter) でシェア -->
-  <a id="shareX" class="share-btn" target="_blank" rel="noopener">
-    Xでシェア
-  </a>
-
-<!--  <a id="shareX"      class="share-btn" href="#" target="_blank">Xでシェア</a>
-  <a id="shareLine"   class="share-btn" href="#" target="_blank">LINEで送る</a> -->
-
-<!--<a id="dlResult"    class="share-btn" href="#">診断結果をDL</a>-->
-
-
- <!-- LINEでシェア -->
-  <a id="shareLine" class="share-btn" target="_blank" rel="noopener">
-    LINEでシェア
-  </a>
-
-  <!-- X アカウントをフォロー -->
-  <a class="share-btn"
-     href="https://twitter.com/A_Kita_story"
-     target="_blank" rel="noopener">Xをフォロー</a>
-
-<!--<a id="copyLink"    class="share-btn" href="#">リンクをコピー</a>-->
-
-</div>
-
-
-<script>
-  /* 共有用のテキストとURLを準備 */
-  const pageURL  = encodeURIComponent(location.href);
-  const shareTxt = encodeURIComponent(
-'BOYFRIENDS占いで“心の音”を診断したよ💎\n#BFS #占い');
-
-  /* X（旧Twitter） */
-  document.getElementById('shareX').href =
-  `https://twitter.com/intent/tweet?text=${shareTxt}&url=${pageURL}`; 
-
-  /* LINE */
-  document.getElementById('shareLine').href =
-    `https://social-plugins.line.me/lineit/share?url=${pageURL}`;
-
-  /* コピーリンク */
-  document.getElementById("copyLink").onclick = () => {
-    navigator.clipboard.writeText(location.href)
-      .then(() => alert("リンクをコピーしました！"))
-      .catch(() => alert("コピーに失敗しました…"));
-  };
-</script>
-
-
-<script type="module" src="main.js"></script>
-
-<footer style="text-align: center; padding: 20px; font-size: 14px;">
-  <a href="about.html">運営者情報</a>
-  <a href="privacy.html">プライバシーポリシー</a><br>
-  <a href="disclaimer.html">免責事項</a>
-  <a href="legal.html">特定商取引法表記</a>
-</footer>
-
-
-<!-- 推奨環境フッター -->
-  <footer class="env-note">
-　　※これはβ版です。端末によってレイアウトが少し異なる場合があります。不具合のご連絡は<a href="https://docs.google.com/forms/d/e/1FAIpQLSfxAnNobYeng3jB77mChCC7NysuTHdL9HEjnD8gDi39-49C1w/viewform?usp=preview">こちら</a><br>
-    ※ 推奨環境：Chrome&nbsp;80 以上／Safari&nbsp;14 以上／Edge&nbsp;79 以上／iOS&nbsp;14 以上／Android&nbsp;10 以上
-  </footer>
-
-</body>
-</html>
+</main>
+<div class="sigil">◇</div></body></html>

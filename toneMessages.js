@@ -1,6 +1,6 @@
 /* toneMessages.js
    トーン番号ごとのキャッチコピーを管理するだけの軽い辞書 */
-export const toneMessages = {
+const toneMessages = {
   1: "夜明けの光があなたを導きます",
   2: "挑戦の風が背中を押します",
   3: "可能性が限りなく広がります",

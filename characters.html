@@ -2,21 +2,27 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>BOYFRIENDS キャラクター紹介</title>
-<link rel="stylesheet" href="./css/characters.css">
-</head>
-<body>
+<title>神殿の案内人 | 織部 文 NOCTURNAL</title>
 
-<h1 class="char-title">BOYFRIENDS キャラクター紹介</h1>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/site.css">
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="css/inner.css">
+</head>
+<body class="characters">
+<main id="inner">
+<section class="mast"><small>NOCTURNAL GUIDES</small><h1>神殿の案内人</h1><div class="guide-intro"><p>NOCTURNALの世界へ、ようこそ。</p><p>あなたと宝石、そして神々をつなぐ6人の案内人をご紹介します。</p><p>現代を生きる彼らには、遠い昔、神々として世界を見守っていたという秘密があります。</p><p>占いの結果を読み解くとき、彼らがあなたをそっと導いてくれるでしょう。</p></div></section>
+
+
+
 
 <!-- キャラアイコン -->
 <div class="char-icons">
-  <img src="./images/char/icon_minazuki.png" data-target="minazuki" alt="水無月">
-  <img src="./images/char/icon_asagiri.png" data-target="asagiri" alt="朝霧">
-  <img src="./images/char/icon_arisugawa.png" data-target="arisugawa" alt="有栖川">
-  <img src="./images/char/icon_hiiragi.png" data-target="hiiragi" alt="柊">
-  <img src="./images/char/icon_ninomiya.png" data-target="ninomiya" alt="二ノ宮">
-  <img src="./images/char/icon_kaneshiro.png" data-target="kaneshiro" alt="金城">
+  <span class="portrait-ring"><img src="./images/main/thumbs/minazuki.webp" data-target="minazuki" alt="水無月"></span>
+  <span class="portrait-ring"><img src="./images/main/thumbs/asagiri.webp" data-target="asagiri" alt="朝霧"></span>
+  <span class="portrait-ring"><img src="./images/main/thumbs/arisugawa.webp" data-target="arisugawa" alt="有栖川"></span>
+  <span class="portrait-ring"><img src="./images/main/thumbs/hiiragi.webp" data-target="hiiragi" alt="柊"></span>
+  <span class="portrait-ring"><img src="./images/main/thumbs/ninomiya.webp" data-target="ninomiya" alt="二ノ宮"></span>
+  <span class="portrait-ring"><img src="./images/main/thumbs/kaneshiro.webp" data-target="kaneshiro" alt="金城"></span>
   <!-- 必要な分だけ追加 -->
 </div>
 
@@ -34,13 +40,23 @@
   <img src="./images/char/detail_hiiragi.jpg" alt="柊 詳細">
 </div>
 <div class="char-detail hidden" id="ninomiya">
-  <img src="./images/char/detail_ninomiya.png" alt="二ノ宮 詳細">
+  <img src="./images/char/detail_ninomiya.jpg" alt="二ノ宮 詳細">
 </div>
 <div class="char-detail hidden" id="kaneshiro">
-  <img src="./images/char/detail_kaneshiro.png" alt="金城 詳細">
+  <img src="./images/char/detail_kaneshiro.jpg" alt="金城 詳細">
 </div>
 
 
-<script src="js/characters.js"></script>
-</body>
+<script src="css/characters.js"></script>
+</main>
+<script>
+const choices = document.querySelectorAll('.char-icons img, .gallery img');
+choices.forEach((item,i)=>{
+  item.tabIndex=0;
+  item.setAttribute('role','button');
+  if(item.dataset.target)item.setAttribute('aria-pressed',String(i===0));
+  item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}});
+  item.addEventListener('click',()=>{if(item.dataset.target) choices.forEach(other=>other.setAttribute('aria-pressed',String(other===item)))});
+});
+</script></body>
 </html>

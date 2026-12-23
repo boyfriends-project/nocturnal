@@ -3,55 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>神さま一覧</title>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
-<style>
-  :root{ --bg:#efe9ff; --fg:#2b2b36; --muted:#6b6b7a; --card:#fff; }
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:"Zen Kaku Gothic New",system-ui,sans-serif}
-  .wrap{max-width:1100px;margin:auto;padding:24px}
-  h1{margin:0 0 12px;font-size:clamp(22px,3.6vw,32px);text-align:center}
-  .lead{margin:0 0 18px;text-align:center;color:var(--muted);font-size:14px}
+<title>20の守護神 | 織部 文 NOCTURNAL</title>
 
-  /* グリッド一覧 */
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-  .card{background:var(--card);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:12px;text-align:center}
-  .thumb{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
-  .name{margin:8px 0 4px;font-weight:700}
-  .sub{margin:0;color:var(--muted);font-size:12px}
-  .desc{margin:8px 0 0;font-size:13px;line-height:1.5;color:#3f3f4a;text-align:left}
 
-p { text-align: center;
-}
-    .dlBtn{
-      appearance:none;border:0;border-radius:8px;padding:10px 14px;
-      background:#c4a3ff;color:#fff;font-weight:700;text-decoration:none;
-      display:inline-flex;gap:5px;align-items:center;box-shadow:0 4px 14px rgba(255,77,141,.35)
-    }
-.grid {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
 
-/* スマホは2列固定にしたい場合 */
-@media (max-width: 640px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 
-   
-</style>
 
-<base href="https://boyfriends-project.github.io/nocturnal/">
-
+<link rel="stylesheet" href="css/site.css">
+<script defer src="site.js"></script><script defer src="art.js"></script>
+<link rel="stylesheet" href="css/inner.css">
 </head>
-<body>
-<main class="wrap">
-  <h1>守護神一覧</h1>
-  <p class="lead"></p>
+<body class="gods">
+<main id="inner">
+<section class="mast"><small>GUARDIANS</small><h1>20の守護神</h1></section>
+
+<div class="wrap">
+  
+  <p class="lead">20の宝石を守る、NOCTURNALの神々。<br>マヤ暦から着想を得て生まれた、オリジナルの守護神たちです。</p>
   <div id="grid" class="grid"></div>
-</main>
+</div>
 
 <script>
 (() => {
@@ -126,5 +96,6 @@ p { text-align: center;
 
 </p>
 
+</main>
 </body>
 </html>

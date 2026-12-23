@@ -20,8 +20,9 @@ toneList.forEach(tone => {
   const section = document.createElement('section');
   section.className = 'tone-item';
   section.innerHTML = `
-    <h2>№${tone.no}. ${tone.name}♬${tone.meaning}</h2>
-    <audio controls preload="none" src="audio/tone${tone.no}_preview.mp3"></audio>
+    <small>TONE ${String(tone.no).padStart(2,"0")}</small><h2>${tone.name}</h2><p>${tone.meaning}</p>
+    <audio aria-label="${tone.name}を再生" controls preload="none" src="../audio/tone${tone.no}.mp3"></audio>
+    <a class="dlBtn" href="../audio/tone${tone.no}.mp3" download aria-label="${tone.name}をMP3でダウンロード">MP3ダウンロード</a>
   `;
   container.appendChild(section);
 });

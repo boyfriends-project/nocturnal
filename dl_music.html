@@ -3,181 +3,54 @@
 <head>
   <meta charset="UTF-8">
 <!-- フォント読み込み -->
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
 
-<title>特典DLページ</title>
 
-<style>
-    :root {
-      --bg:#ddd6fe; --fg:#4b3f72; --acc:#e0aaff; --muted:#4b3f72;
-      --card:#f8f7fb;
-      --wrap-pad-x: 24px;
-    }
-@media (max-width:480px){
-  :root{ --wrap-pad-x: 18px; }              /* スマホ時の .wrap padding */
-}
-    body{
-margin:0;font-family: "Zen Kaku Gothic New", 
-system-ui, 
-sans-serif;
-background:var(--bg);
-color:var(--fg);
-}
+<title>心の音のダウンロード | 織部 文 NOCTURNAL</title>
 
- h1 { 
-      margin-bottom: 20px;
-      text-align: center;
-      font-family: sans-serif;
-      background: #ddd6fe;
-      color: #4b3f72;
-      text-align: center;
-      margin: 0;
- }
-p { text-align: center;
-}
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 15px;
-    }
 
-    .wrap{max-width:960px;margin:auto;padding:24px}
-    h1{font-size:clamp(20px,3.8vw,28px);margin:0 0 12px}
-    .lead{color:var(--muted);margin:0 0 20px;font-size:14px}
-    /* レスポンシブ・グリッド */
-    .toneGrid{
-      display:grid;gap:16px;
-      grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
-    }
-    .toneCard{
-      background:var(--card);border-radius:14px;padding:14px 14px 12px;
-      box-shadow:0 6px 24px rgba(0,0,0,.25);
-    }
-    .toneTitle{margin:0 0 8px;font-weight:700;font-size:16px}
-    audio{width:100%;height:40px}
-    .actions{display:flex;gap:10px;align-items:center;justify-content:flex-start;margin-top:10px}
-.dlBtn{
-  appearance:none;
-  border:0;
-  border-radius:8px;
-  padding:10px 14px;
-  background:#c4a3ff;
-  color:#fff;
-  font-weight:700;
-  text-decoration:none;
-  display:inline-flex;
-  gap:5px;
-  align-items:center;
-  box-shadow:0 4px 14px rgba(255,77,141,.35);
-}
-
-/* クリック中や処理中（pointer-events:none が付与された時）の見た目 */
-.dlBtn[style*="pointer-events: none"] {
-  opacity: .85;
-}
-.size{font-size:12px;color:var(--muted)}
-    /* スマホ余白最適化 */
-    @media (max-width:480px){
-      .wrap{padding:18px}
-      .toneTitle{font-size:15px}
-    }
-.bulk-download{margin:14px 0 22px}
-.bulk-download {display:inline-flex;align-items:center;gap:.5rem}
-
-#download:hover,
-.dlBtn:hover {
-  background: #e73370;
-}
-.dlBtn.disabled {
-  pointer-events: none;
-  opacity: .85;
-}
-/* --- ご利用について（音楽DLページ） --- */
-.usage-note{
-  /* 見た目(色・影など)はそのまま */
-  background: var(--card);
-  border: 1px solid #e5d9ff;
-  box-shadow: 0 6px 18px rgba(76,29,149,.07);
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin: 16px auto;
-  color: var(--fg);
-  text-align: left;
-  line-height: 1.7;
-  box-sizing: border-box;
-
-  /* ←ココが肝：.wrap の左右余白分だけ縮めて中央寄せ */
-  width: calc(100% - (var(--wrap-pad-x) * 2));
-  max-width: calc(960px - (var(--wrap-pad-x) * 2));
-}
-
-.usage-note h2{
-  font-size:16px;
-  margin:0 0 8px;
-  text-align:center;
-  color:#7c3aed;
-}
-.usage-note ul{ margin:.4rem 0 0; padding-left:1.2rem; }
-.usage-note li{ margin:.35rem 0; }
-
-/* スマホ最適化 */
-@media (max-width:480px){
-  .usage-note{
-    padding:12px 14px;
-    margin:16px auto;
-    font-size:14px;
-    line-height:1.6;
-  }
-  .usage-note h2{ font-size:15px; }
-  .usage-note ul{ padding-left:1rem; }
-}
-
-  </style>
 
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-587TGTD330"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-587TGTD330');
-</script>
 
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<base href="https://boyfriends-project.github.io/nocturnal/">
+
   
+<link rel="stylesheet" href="css/site.css">
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="css/inner.css">
 </head>
 
-<body>
+<body class="dl_music">
+<main id="inner">
+<section class="mast"><small>MUSIC COLLECTION</small><h1>心の音のダウンロード</h1></section>
 
- <main class="wrap" id="toneDL">
 
-    <h1>心の音（Tone）DLページ</h1>
-    <p class="lead">📦 まとめてダウンロード（ZIP形式）では<strong>ZIP解凍アプリ</strong>が必要な場合があります。<br>　App Store / Google Play などでアプリをご準備の上、ダウンロードして下さい。</p>
+ <section class="music-gift">
+  <h2>神殿からの贈り物</h2>
+  <p>あなたの心に響く旋律を、日常にも。</p>
+  <p>楽曲は無料でお持ち帰りいただけます。個人的な鑑賞はもちろん、動画や作品のBGMとしてもお楽しみください。</p>
+  <ul><li>商用利用OK</li><li>個人・法人OK</li><li>クレジット表記不要</li><li>会員登録不要</li></ul>
+  <p>ご利用の前に、<a href="disclaimer.html#music-terms">配布音源 利用規約</a>をご確認ください。</p>
+</section>
+<div class="wrap" id="toneDL">
+
+    
+    <p class="lead"> まとめてダウンロード（ZIP形式）では<strong>ZIP解凍アプリ</strong>が必要な場合があります。<br>　App Store / Google Play などでアプリをご準備の上、ダウンロードして下さい。</p>
 
 <div class="bulk-download">
   <a class="dlBtn" href="audio/tone_all.zip" download>
-    🎵 音楽13曲をまとめてダウンロード
+     音楽13曲をまとめてダウンロード
   </a>
 </div>
     <div class="toneGrid" id="toneGrid"></div>
-  </main>
+  </div>
 
-<section class="usage-note">
-  <h2>🔔ご利用について</h2>
-  <p>当サイトおよびBOYFRIENDS公式LINEにて提供される音楽は、著作権法により保護されています。</p>
-  <ul>
-    <li>無断転載・二次配布・商用利用は禁止です。</li>
-    <li>個人利用を目的としたSNSでのシェアは大歓迎です💎</li>
-    <li>詳細な利用をご希望の場合は運営者までご相談ください。</li>
-  </ul>
-</section>
+
 
 
 <p>
-  <a class="dlBtn" a href="dl_wallpaper.html">待ち受け画像のDLページへ行く</a>
+  <a class="dlBtn" href="dl_wallpaper.html">待ち受け画像のDLページへ行く</a>
 </p>
 
 <!-- このページ専用JS（IIFEで外部へ漏らさない） -->
@@ -248,10 +121,10 @@ tones.forEach(t=>{
   const card = document.createElement("section");
   card.className = "toneCard";
   card.innerHTML = `
-    <h2 class="toneTitle">№${t.no}. ${t.name} ♬ ${t.meaning}</h2>
+    <small>TONE ${String(t.no).padStart(2,"0")}</small><h2 class="toneTitle">${t.name}　${t.meaning}</h2>
     <audio controls preload="none" src="${src}"></audio>
     <div class="actions">
-      <a class="dlBtn" href="${src}" download>📥 ダウンロード</a>
+      <a class="dlBtn" href="${src}" download>MP3ダウンロード</a>
       <span class="fileSize">計測中…</span>
     </div>`;
   grid.appendChild(card);
@@ -260,7 +133,7 @@ tones.forEach(t=>{
   const a = card.querySelector(".dlBtn");
 
   // ファイルサイズ表示
-  getFileSize(src).then(size=>{
+  (location.protocol==="file:"?Promise.resolve(""):getFileSize(src)).then(size=>{
     card.querySelector(".fileSize").textContent = size;
   }).catch(()=>{
     card.querySelector(".fileSize").textContent = "サイズ不明";
@@ -270,7 +143,7 @@ tones.forEach(t=>{
   attachDLFeedback(a);
 
   // ローカル環境だけ：遷移を止めてBlob保存を試行
-  if (!isProd && isLocalLike) {
+  if (!isProd && isLocalLike && location.protocol!=="file:") {
     a.addEventListener("click", async (e)=>{
       e.preventDefault();
       const url = a.href;
@@ -298,7 +171,7 @@ tones.forEach(t=>{
 document.querySelectorAll('.bulk-download .dlBtn').forEach(attachDLFeedback);
 
 // まとめDLのローカル時フォールバック（任意）
-if (!isProd && isLocalLike) {
+if (!isProd && isLocalLike && location.protocol!=="file:") {
   document.querySelectorAll('.bulk-download .dlBtn[href]').forEach(a => {
     a.addEventListener('click', async (e) => {
       e.preventDefault();
@@ -325,5 +198,6 @@ if (!isProd && isLocalLike) {
 </script>
 
 
+</main>
 </body>
 </html>

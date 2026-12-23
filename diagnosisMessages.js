@@ -1,5 +1,5 @@
 // Auto-generated from CSV — 2025-07-16
-export const diagnosisMessages = {
+const diagnosisMessages = {
 goddess: {
     "ルビー": `戦神アグニオスは、かつては勇ましい戦士だった。<br>
 その戦いぶりはしばしば炎に例えられ、紅焔の戦士と呼ばれていた。<br>

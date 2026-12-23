@@ -4,261 +4,37 @@
 <meta charset="UTF-8">
 
 <!-- フォント読み込み -->
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
 
-<title>特典DLページ</title>
+
+<title>守護神の壁紙 | 織部 文 NOCTURNAL</title>
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-587TGTD330"></script>
 
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-587TGTD330');
-</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
 
-  <style>
-  body {
-    font-family: sans-serif;
-    background: #ddd6fe;
-    color: #4b3f72;
-    text-align: center;
-    margin: 0;
-    padding: 20px;
-  }
-/* 任意：カードをセル幅いっぱいにしたい時はコメント解除 */
-/* .gallery img{ max-width: none; } */
-
-  h1 { margin-bottom: 20px; }
-
-  /* ▼ usage-note と同じ幅に揃える */
-.gallery{
-  width: clamp(280px, 92vw, 900px);
-  margin-inline: auto;
-
-  display: grid;
-  gap: 15px;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-}
-/* usage-note のPC幅拡張に合わせる（任意） */
-@media (min-width: 1024px){
-  .gallery{
-    width: min(100%, 960px);
-  }
-}
-  .gallery img{
-    width: 100%;
-    max-width: 200px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform .2s;
-  }
-  .gallery img:hover{ transform: scale(1.05); }
-
-  /* ===== モーダル（中央ズレ対策・安全領域対応） ===== */
-.modal{
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: rgba(0,0,0,0.9);
-  box-sizing: border-box;
-  padding: max(12px, env(safe-area-inset-top))
-           max(12px, env(safe-area-inset-right))
-           max(12px, env(safe-area-inset-bottom))
-           max(12px, env(safe-area-inset-left));
-  justify-content: center; /* 中央寄せ */
-  align-items: center;
-}
- .modal.open{
-  display: flex;   /* Flexboxで中央配置 */
-}
-/* 画像＋DLボタンを縦にまとめるコンテナ */
-.modal-content{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;       /* 画像とボタンの間隔 */
-  max-height: 90vh;
-}
-
-.modal-content img{
-  max-width: 92vw;
-  max-height: 75vh;   /* 画像は画面に収まるよう調整 */
-  border-radius: 10px;
-  object-fit: contain;
-}
-  .modal img{
-    display: block;
-    max-width: min(92vw, 1200px);
-    max-height: 76vh;        /* 画面に収まる高さ */
-    height: auto;
-    margin: 0;               /* 余白が中心計算に影響しないように */
-    border-radius: 10px;
-    object-fit: contain;
-  }
-
-  /* 閉じるボタンはレイアウトに影響させない（固定配置） */
-  #close{
-    position: fixed;
-    top: max(12px, env(safe-area-inset-top));
-    right: max(12px, env(safe-area-inset-right));
-    font-size: 40px;
-    color: #fff;
-    cursor: pointer;
-    line-height: 1;
-  }
-
-  /* モーダル内のDLボタンは中央下に自然に配置 */
-  #modal-download{
-  margin: 0; /* 下すぎないように余白リセット */
-}
-
-  /* ===== ボタン（既存デザイン踏襲） ===== */
-.dlBtn{
-  appearance:none;
-  border:0;
-  border-radius:8px;
-  padding:10px 14px;
-  background:#c4a3ff;
-  color:#fff;
-  font-weight:700;
-  text-decoration:none;
-  display:inline-flex;
-  gap:5px;
-  align-items:center;
-  box-shadow:0 4px 14px rgba(255,77,141,.35);
-}
-
-/* クリック中や処理中（pointer-events:none が付与された時）の見た目 */
-.dlBtn[style*="pointer-events: none"] {
-  opacity: .85;
-}
-  .dlBtn:hover{ background:#e73370; }
-  .dlBtn.disabled{ pointer-events:none; opacity:.6; }
-
-  .bulk-download{ margin:14px 0 22px; }
-  .bulk-download .dlBtn{ display:inline-flex;align-items:center;gap:.5rem; }
-
-  .lead{ color:var(--muted); margin:0 0 20px; font-size:14px; }
-
-  @media (max-width: 480px){
-    body{ padding: 16px; }
-  }
-.dlBtn.disabled {
-  pointer-events: none;
-  opacity: .85;
-}
-/* ページ幅を揃える共通ラッパ（任意だけどおすすめ） */
-.page-wrap{
-  width: clamp(320px, 92vw, 1100px);  /* スマホ〜PCまで綺麗に伸縮 */
-  margin: 0 auto;
-}
-
-/* 注意ボックス */
-/* ▼ usage-note：ベース */
-/* usage-note */
-.usage-note {
-  background:#fff;
-  border:1px solid #e5d9ff;
-  box-shadow: 0 6px 18px rgba(76,29,149,.07);
-  border-radius:12px;
-  padding:1.25rem 1.5rem;
-  margin: 1.5rem auto;
-  width: 100%;              /* 横幅は画面いっぱい */
-  max-width: 900px;         /* PCでは最大900px */
-  box-sizing: border-box;   /* paddingも含めて幅計算 */
-  color:#4c1d95;
-  line-height:1.7;
-  text-align:left;
-  backdrop-filter: blur(2px);
-}
-
-/* 見出し */
-.usage-note h2 {
-  font-size:1.05rem;
-  margin:0 0 .6rem;
-  text-align:center;
-  color:#7c3aed;
-}
-
-/* ---------- スマホ用 ---------- */
-@media (max-width: 480px){
-  .usage-note {
-    padding: 1rem;
-    margin: 1rem auto;
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-  .usage-note h2 {
-    font-size: 1rem;
-  }
-  .usage-note ul {
-    padding-left: 1rem;
-  }
-}
-
-/* 箇条書きの読みやすさを改善 */
-/* 箇条書き（ベース） */
-/* 箇条書き */
-.usage-note ul {
-  margin:.4rem 0 0;
-  padding-left:1.2rem;
-}
-.usage-note li {
-  margin:.35rem 0;
-}
-
-/* ---------- タブレット〜PC ---------- */
-@media (min-width: 768px){
-  .usage-note {
-    padding: 1.5rem 1.75rem;
-    font-size: 1rem;
-    line-height: 1.75;
-  }
-  .usage-note h2 {
-    font-size: 1.15rem;
-  }
-}
-
-/* ▼ スマホ（～480px） */
-@media (max-width: 480px){
-  .usage-note{
-    padding: 1rem;
-    margin: 1.5rem auto;
-    font-size: .95rem;
-    line-height: 1.6;
-  }
-  .usage-note h2{ font-size: 1.05rem; }
-  .usage-note ul{ padding-left: 1rem; }   /* ←ここが上書きされない位置 */
-}
-
-/* 広めの画面では少しだけ大きくして余白を足す */
-@media (min-width: 1024px){
-  .usage-note{ width: min(100%, 960px); padding:1.5rem 1.75rem; }
-  .usage-note h2{ font-size:1.15rem; }
-}
-
-</style>
+  
 
 
-<base href="https://boyfriends-project.github.io/nocturnal/">
 
+
+<link rel="stylesheet" href="css/site.css">
+<script defer src="site.js"></script><script defer src="art.js"></script>
+<link rel="stylesheet" href="css/inner.css">
 </head>
-<body>
-  <h1>スマホ用壁紙DLページ</h1>
+<body class="dl_wallpaper">
+<main id="inner">
+<section class="mast"><small>WALLPAPERS</small><h1>守護神の壁紙</h1></section>
 
-    <p class="lead">📦 まとめてダウンロード（ZIP形式）では<strong>ZIP解凍アプリ</strong>が必要な場合があります。<br>　App Store / Google Play などでアプリをご準備の上、ダウンロードして下さい。</p>
+  
+
+    <p class="lead"> まとめてダウンロード（ZIP形式）では<strong>ZIP解凍アプリ</strong>が必要な場合があります。<br>　App Store / Google Play などでアプリをご準備の上、ダウンロードして下さい。</p>
 
 <div class="bulk-download">
   <a id="bulk-download" class="dlBtn"
      href="images/dl/wallpapers.zip" download>
-    📦 壁紙20枚をまとめてダウンロード
+     壁紙20枚をまとめてダウンロード
   </a>
 </div>
 
@@ -296,24 +72,17 @@
 
 
   <!-- モーダル -->
-  <div id="modal" class="modal">
-  <span id="close">&times;</span>
+  <div id="modal" role="dialog" aria-modal="true" aria-label="壁紙のプレビュー" class="modal">
+  <button id="close" aria-label="閉じる">&times;</button>
   <div class="modal-content">
     <img id="modal-img" src="" alt="">
-    <a id="modal-download" class="dlBtn" href="#" download>📥 ダウンロード</a>
+    <a id="modal-download" class="dlBtn" href="#" download> ダウンロード</a>
   </div>
 </div>
 
 <div class="usage-note">
-  <h2>🔔ご利用について</h2>
-  <p>
-    当サイトおよびBOYFRIENDS公式LINEにて提供される音楽・画像は、著作権法により保護されています。
-  </p>
-  <ul>
-    <li>無断転載・二次配布・商用利用は禁止です。</li>
-    <li>個人利用を目的としたSNSでのシェアは大歓迎です💎</li>
-    <li>詳細な利用をご希望の場合は運営者までご相談ください。</li>
-  </ul>
+  <h2>ご利用について</h2>
+  <p>配布壁紙は個人の端末でお楽しみください。個人で楽しむ範囲でのSNSでのシェアは歓迎します。法令上認められる場合を除き、無断転載・再配布・商用利用は禁止です。</p>
 </div>
 
 <p>
@@ -341,36 +110,39 @@
     } catch { return fallback; }
   }
 
+  let lastTile;
   function openModal(previewSrc, fullSrc){
     const src = fullSrc || previewSrc;
     const safe = encodeURI(src);
-    modal.classList.add("open");
+    modal.classList.add("open"); closeBtn.focus();
     modalImg.src = safe;
 
     // 本番では a[download] に任せる
     modalDownload.href = safe;
     modalDownload.setAttribute("download", fileNameFrom(src));
-    modalDownload.textContent = "📥 ダウンロード";
+    modalDownload.textContent = " ダウンロード";
 
     document.body.style.overflow = "hidden";
   }
 
   function closeModal(){
     modal.classList.remove("open");
-    modalImg.src = "";
+    modalImg.removeAttribute("src"); lastTile?.focus();
     document.body.style.overflow = "";
   }
 
   // ギャラリー → モーダル
   document.querySelectorAll(".gallery img").forEach(img => {
-    img.addEventListener("click", () => openModal(img.dataset.preview, img.dataset.full));
+    img.addEventListener("click", () => {lastTile=img;modalImg.alt=img.alt;openModal(img.dataset.preview,img.dataset.full)});
   });
 
-  closeBtn.addEventListener("click", closeModal);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape" && modal.classList.contains("open"))closeModal()});
+modal.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();(document.activeElement===closeBtn?modalDownload:closeBtn).focus()}});
+closeBtn.addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
   // ---- ローカル環境だけ：遷移を止めてBlob保存を“試行”、失敗時は新規タブで表示 ----
-  if (!isProd && isLocalLike) {
+  if (!isProd && isLocalLike && location.protocol!=="file:") {
     async function forceDownload(url, filename){
       // 失敗しやすいので、ダメならフォールバックする
       try {
@@ -414,6 +186,7 @@ function attachDLFeedback(a){
     a.classList.add("disabled");
 setTimeout(() => {
   a.textContent = label;
+  delete a.dataset.busy;
   a.classList.remove("disabled");   // ← disabledクラスを外して元に戻す
 }, 1500);
   }, { passive: true });
@@ -424,6 +197,16 @@ attachDLFeedback(document.getElementById("modal-download"));
 document.querySelectorAll(".bulk-download .dlBtn").forEach(attachDLFeedback);
 </script>
 
-</body>
+</main>
+<script>
+const choices = document.querySelectorAll('.char-icons img, .gallery img');
+choices.forEach((item,i)=>{
+  item.tabIndex=0;
+  item.setAttribute('role','button');
+  if(item.dataset.target)item.setAttribute('aria-pressed',String(i===0));
+  item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}});
+  item.addEventListener('click',()=>{if(item.dataset.target) choices.forEach(other=>other.setAttribute('aria-pressed',String(other===item)))});
+});
+</script></body>
 </html>
 

@@ -2,73 +2,38 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <title>心の音一覧</title>
+  <title>心の音 | 織部 文 NOCTURNAL</title>
 
-  <script>
-    // 本番かローカルかを判定
-    const isLocal =
-      location.hostname === "localhost" ||
-      location.hostname === "127.0.0.1" ||
-      location.protocol === "file:";
-
-    // 本番では <base> を注入して、/nocturnal/ 基準にする
-    if (!isLocal) {
-      const base = document.createElement("base");
-      base.href = "https://boyfriends-project.github.io/nocturnal/";
-      document.head.appendChild(base);
-    }
-
-    // CSS/JS を安全に追加するヘルパ
-    function loadCSS(href) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = href;
-      document.head.appendChild(link);
-    }
-    function loadScript(src) {
-      const s = document.createElement("script");
-      s.src = src;
-      s.defer = true; // DOM構築後に実行
-      document.body.appendChild(s);
-    }
-
-    // パスを分岐
-    if (isLocal) {
-      // ローカル（tone.html は tone/ 配下なので 1つ上へ）
-      loadCSS("../css/style.css");
-      loadCSS("../css/tone-list.css");
-      // tones.js がプロジェクト直下にある前提
-      window.addEventListener("DOMContentLoaded", () => {
-        loadScript("../tones.js");
-      });
-    } else {
-      // 本番（<base>により /nocturnal/ 基準で解決）
-      loadCSS("css/style.css");
-      loadCSS("css/tone-list.css");
-      window.addEventListener("DOMContentLoaded", () => {
-        loadScript("tones.js");
-      });
-    }
-  </script>
+  
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/site.css">
+<script defer src="../site.js"></script>
+<link rel="stylesheet" href="../css/inner.css">
 </head>
-<body>
-  <main class="tone-list">
-    <h1>💗Tone（トーン） 音楽室</h1>
-<p>この「心の音」は、あなたの内に秘められた響きの一片―<br>
-フルバージョンは、<a href="https://lin.ee/j2byiZf"
-     target="_blank" rel="noopener">BOYFRIENDS公式LINE</a>でゆっくりお聴きいただけます。
-</p>
+<body class="tones">
+<main id="inner">
+<section class="mast"><small>THE THIRTEEN TONES</small><h1>心の音</h1><p>13の旋律を聴く、星空の音楽室。</p></section>
+
+  <div class="tone-list">
+    
+<section class="music-gift">
+  <h2>神殿からの贈り物</h2>
+  <p>あなたの心に響く旋律を、日常にも。</p>
+  <p>楽曲は無料でお持ち帰りいただけます。個人的な鑑賞はもちろん、動画や作品のBGMとしてもお楽しみください。</p>
+  <ul><li>商用利用OK</li><li>個人・法人OK</li><li>クレジット表記不要</li><li>会員登録不要</li></ul>
+  <p>ご利用の前に、<a href="../disclaimer.html#music-terms">配布音源 利用規約</a>をご確認ください。</p>
+</section>
 
 <div id="tone-container"></div>
-  </main>
+  </div>
 
-  <script src="tones.js"></script>
+  <script src="../tones.js"></script>
 
 
 <div class="back-to-top">
-  <a href="index.html" class="back-btn">← サイトトップへ戻る</a>
+  <a href="../index.html" class="back-btn">← サイトトップへ戻る</a>
 </div>
 
 
+</main>
 </body>
 </html>
