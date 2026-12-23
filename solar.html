@@ -14,7 +14,24 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOLAR JEWEL | 織部 文 NOCTURNAL</title>
+  <title>生年月日でわかる無料宝石占い SOLAR JEWEL｜織部 文</title>
+<meta name="description" content="生年月日から、あなたを表す宝石と守護神、心の音を無料で占います。マヤの神聖暦に着想を得た260通りの組み合わせから、生まれ持った才能や人生のテーマを読み解く、織部 文のオリジナル占いです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="織部 文 | NOCTURNAL">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="生年月日でわかる無料宝石占い SOLAR JEWEL｜織部 文">
+<meta property="og:description" content="生年月日から、あなたを表す宝石と守護神、心の音を無料で占います。マヤの神聖暦に着想を得た260通りの組み合わせから、生まれ持った才能や人生のテーマを読み解く、織部 文のオリジナル占いです。">
+<meta property="og:url" content="https://boyfriends-project.github.io/nocturnal/solar.html">
+<meta property="og:image" content="https://boyfriends-project.github.io/nocturnal/assets/1.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="875">
+<meta property="og:image:height" content="431">
+<meta property="og:image:alt" content="無料宝石占い SOLAR JEWEL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="生年月日でわかる無料宝石占い SOLAR JEWEL｜織部 文">
+<meta name="twitter:description" content="生年月日から、あなたを表す宝石と守護神、心の音を無料で占います。マヤの神聖暦に着想を得た260通りの組み合わせから、生まれ持った才能や人生のテーマを読み解く、織部 文のオリジナル占いです。">
+<meta name="twitter:image" content="https://boyfriends-project.github.io/nocturnal/assets/1.webp">
+<meta name="twitter:image:alt" content="無料宝石占い SOLAR JEWEL">
   
 
   
@@ -22,10 +39,40 @@
 <link rel="stylesheet" href="css/site.css">
 <script defer src="site.js"></script><script defer src="art.js"></script>
 <link rel="stylesheet" href="css/inner.css">
+<style>
+.sj-story{width:min(100%,850px);margin:60px auto 40px;padding:36px 0 0;border-top:1px solid var(--line);position:relative}
+.sj-story::before{content:'✧';position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--ink);padding:0 16px;color:var(--gold);font-size:23px}
+.sj-story small{font:13px Georgia,serif;color:var(--gold);letter-spacing:.22em}
+.sj-story h2{font-size:clamp(18px,2.4vw,26px);line-height:1.75;margin:12px 0 24px;text-wrap:balance}
+.sj-story h2 span{display:inline-block}
+.sj-story p{max-width:40em;margin:1em auto;text-align:left;text-wrap:pretty}
+.sj-story figure{margin:32px auto;padding:24px 4%;background:linear-gradient(115deg,#192640,#10172d);border:1px solid var(--line);outline:1px solid #c5a46d33;outline-offset:-6px}
+.sj-story figcaption{font:500 clamp(17px,2.1vw,22px)/1.6 var(--serif);letter-spacing:.06em}
+.sj-cycle{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;margin:20px auto 0;max-width:630px;color:var(--gold);font:clamp(18px,3vw,28px) Georgia,serif}
+.sj-cycle div{display:grid;justify-items:center;gap:6px}
+.sj-cycle img{width:clamp(60px,14vw,110px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid #c5a46d;padding:3px}
+.sj-cycle b{font:normal clamp(27px,4vw,42px)/1.2 Georgia,serif}
+.sj-cycle span{font:500 clamp(14px,1.7vw,18px)/1.5 var(--serif);color:var(--paper)}
+.sj-story .sj-note{font-size:14px;color:var(--mist);margin:24px auto;max-width:46em}
+@media(max-width:600px){.sj-story{margin-top:38px}.sj-story p{padding:0 6px;font-size:15px}.sj-story figure{padding:20px 2%}.sj-story .sj-note{font-size:13px}}
+
+.sj-gems{margin:28px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sj-gems h3{grid-column:1/-1;font:500 20px/1.7 var(--serif);color:var(--gold);letter-spacing:.12em;margin:0 0 6px}
+.sj-gems section{background:linear-gradient(var(--tint),transparent 36%),#10192c;border:1px solid var(--line);padding:0 10px 6px}
+.sj-gems h4{margin:0;padding:10px 0;font:500 17px/1.5 var(--serif);color:var(--accent);letter-spacing:.14em;border-bottom:1px solid var(--line)}
+.sj-gems h4::before{content:'◆';font-size:10px;margin-right:8px;vertical-align:middle}
+.sj-gems ul{margin:0;padding:0;list-style:none}
+.sj-gems li{display:flex;align-items:center;gap:9px;min-height:62px;text-align:left;font:14px/1.5 var(--serif)}
+.sj-gems li+li{border-top:1px solid #e5cfa516}
+.sj-gems img{flex:none;width:46px;height:46px;object-fit:cover;border-radius:50%;border:1px solid var(--accent)}
+.sj-gems span{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:880px){.sj-gems{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.sj-gems{gap:6px}.sj-gems section{padding:0 5px 3px}.sj-gems li{font-size:13px;gap:5px;min-height:52px}.sj-gems img{width:clamp(32px,10vw,40px);height:auto;aspect-ratio:1}.sj-gems h3{font-size:18px}}
+</style>
 </head>
 <body class="solar">
 <main id="inner">
-<section class="mast"><small>FREE READING</small><h1>SOLAR JEWEL</h1><p>生年月日から、あなたの宝石と守護神、心の音を読み解きます。</p></section>
+<section class="mast"><small>FREE READING</small><h1>SOLAR JEWEL</h1><p>古代マヤ暦に着想を得た、織部 文のオリジナル無料宝石占い。<br>生年月日から、あなたの宝石と守護神、心の音を読み解きます。</p></section>
 
   
   <!-- ロゴ -->
@@ -77,6 +124,60 @@
       <img hidden id="savedImage" alt="鑑定結果の保存用画像">
     </div>
   </section>
+
+<section class="sj-story" aria-labelledby="sj-heading">
+  <small>ABOUT SOLAR JEWEL</small>
+  <h2 id="sj-heading"><span>あなたの生まれた日に、</span><span>どんな光が宿っていたのでしょう。</span></h2>
+  <p>マヤの神聖暦「ツォルキン」では、20種類の日の名と、1から13までの数を組み合わせて、一日一日を表します。同じ日の名と数が再び出会うのは、260日後のことです。</p>
+  <p>赤、青、白、黄色。織部 文の宝石占い「SOLAR JEWEL（ソーラージュエル）」では、マヤ暦の紋章を彩るこの4色に合わせて、各色5つずつ、合わせて20の宝石を選びました。</p>
+  <div class="sj-gems">
+    <h3>四つの色と、20の宝石</h3>
+    <section style="--accent:#f5a39d;--tint:#f5a39d20"><h4>赤</h4><ul>
+      <li><img loading="lazy" src="images/jewel/ルビー.webp" alt=""><span>ルビー</span></li>
+      <li><img loading="lazy" src="images/jewel/ガーネット.webp" alt=""><span>ガーネット</span></li>
+      <li><img loading="lazy" src="images/jewel/レッドコーラル.webp" alt=""><span>レッド<wbr>コーラル</span></li>
+      <li><img loading="lazy" src="images/jewel/インカローズ.webp" alt=""><span>インカ<wbr>ローズ</span></li>
+      <li><img loading="lazy" src="images/jewel/レッドカーネリアン.webp" alt=""><span>レッド<wbr>カーネリアン</span></li>
+    </ul></section>
+    <section style="--accent:#94c8ff;--tint:#94c8ff20"><h4>青</h4><ul>
+      <li><img loading="lazy" src="images/jewel/サファイア.webp" alt=""><span>サファイア</span></li>
+      <li><img loading="lazy" src="images/jewel/ラリマー.webp" alt=""><span>ラリマー</span></li>
+      <li><img loading="lazy" src="images/jewel/アクアマリン.webp" alt=""><span>アクア<wbr>マリン</span></li>
+      <li><img loading="lazy" src="images/jewel/ラピスラズリ.webp" alt=""><span>ラピス<wbr>ラズリ</span></li>
+      <li><img loading="lazy" src="images/jewel/セレスタイト.webp" alt=""><span>セレスタイト</span></li>
+    </ul></section>
+    <section style="--accent:#f2efdf;--tint:#f2efdf20"><h4>白</h4><ul>
+      <li><img loading="lazy" src="images/jewel/セレナイト.webp" alt=""><span>セレナイト</span></li>
+      <li><img loading="lazy" src="images/jewel/ホワイトラブラドライト.webp" alt=""><span>ホワイト<wbr>ラブラドライト</span></li>
+      <li><img loading="lazy" src="images/jewel/パール.webp" alt=""><span>パール</span></li>
+      <li><img loading="lazy" src="images/jewel/ムーンストーン.webp" alt=""><span>ムーン<wbr>ストーン</span></li>
+      <li><img loading="lazy" src="images/jewel/ロッククリスタル.webp" alt=""><span>ロック<wbr>クリスタル</span></li>
+    </ul></section>
+    <section style="--accent:#f6d17f;--tint:#f6d17f20"><h4>黄色</h4><ul>
+      <li><img loading="lazy" src="images/jewel/アンバー.webp" alt=""><span>アンバー</span></li>
+      <li><img loading="lazy" src="images/jewel/トパーズ.webp" alt=""><span>トパーズ</span></li>
+      <li><img loading="lazy" src="images/jewel/イエローカルサイト.webp" alt=""><span>イエロー<wbr>カルサイト</span></li>
+      <li><img loading="lazy" src="images/jewel/タイガーアイ.webp" alt=""><span>タイガー<wbr>アイ</span></li>
+      <li><img loading="lazy" src="images/jewel/シトリン.webp" alt=""><span>シトリン</span></li>
+    </ul></section>
+  </div>
+  <p>たとえば、セレナイトとムーンストーンは、どちらも白の仲間です。神殿の案内人が「僕と同じ白色みたいだね」と語りかけるのは、あなたの宝石と、彼自身の生まれた日の宝石が、同じ色の仲間だからです。</p>
+  <figure>
+    <figcaption>20の宝石と、13の心の音</figcaption>
+    <div class="sj-cycle">
+      <div><img src="assets/1.webp" alt="" loading="lazy"><b>20</b><span>宝石</span></div>
+      ×
+      <div><img src="assets/3.webp" alt="" loading="lazy"><b>13</b><span>心の音</span></div>
+      ＝
+      <div><img src="assets/night.webp" alt="" loading="lazy"><b>260</b><span>組み合わせ</span></div>
+    </div>
+  </figure>
+  <p>NOCTURNALの世界では、20の宝石をそれぞれ異なる守護神が見守っています。そして、一日進むごとに、宝石も「心の音（Tone）」もひとつずつ先へ。20日後に同じ宝石が巡ってきても、そこに響く旋律は変わります。</p>
+  <p>宝石と旋律が再び同じ組み合わせになるまでの260日間を、「ジュエルサイクル」と名付けました。占い結果に表示される「第○番目の生まれ」は、この巡りの中であなたが生まれた日の位置を示しています。</p>
+  <p>あなたの生まれた日、どの宝石が輝き、どんな旋律が響いていたのでしょう。宝石を守る神々の物語と音楽に触れながら、ご自身の中に眠る才能や、人生のテーマを見つめてみてください。</p>
+  <p class="sj-note">※ SOLAR JEWELは、マヤの神聖暦に着想を得た織部 文のオリジナル占いです。宝石の意味、守護神、神話はNOCTURNAL独自の創作です。「心の音」は、現代マヤ暦の「銀河の音」に着想を得た音楽作品です。</p>
+  <a class="gold-btn" href="maya.html">古代マヤ暦の叡智を知る　→</a>
+</section>
 
 <div class="share-box">
 

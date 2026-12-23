@@ -169,17 +169,17 @@ if ($("soulJewelImg")) {
   if ($("soulJewelText")) { 
     $("soulJewelText").innerHTML = `
       <div class="result-section">
-        <p class="jewel">あなたについて</p>
-        <p class="heading">人生全般</p>
+        <h2 class="jewel">あなたについて</h2>
+        <h3 class="heading">人生全般</h3>
         <p class="desc">${life}</p>
         
-        <p class="heading">仕事</p>
+        <h3 class="heading">仕事</h3>
         <p class="desc">${work}</p>
         
-        <p class="heading">お金</p>
+        <h3 class="heading">お金</h3>
         <p class="desc">${money}</p>
         
-        <p class="heading">恋愛</p>
+        <h3 class="heading">恋愛</h3>
         <p class="desc">${love}</p>
       </div>
     `;
@@ -188,8 +188,8 @@ if ($("soulJewelImg")) {
   if ($("myJewelText")) { 
     $("myJewelText").innerHTML = `
       <div class="result-section">
-        <p class="jewel">あなたの守護神について</p>
-        <p class="heading">${myJewel}の神話</p>
+        <h2 class="jewel">あなたの守護神について</h2>
+        <h3 class="heading">${myJewel}の神話</h3>
         <p class="desc">${myDesc}</p>
       </div>
     `;
@@ -199,8 +199,8 @@ if ($("soulJewelImg")) {
 if ($("tonePlayerText")) {
   $("tonePlayerText").innerHTML = `
     <div class="result-section">
-      <p class="jewel">あなたのTone（トーン）</p>
-      <p class="heading">Tone.${toneNumber} ${toneName} ♬ ${toneCatch}</p>
+      <h2 class="jewel">あなたのTone（トーン）</h2>
+      <h3 class="heading">Tone.${toneNumber} ${toneName} ♬ ${toneCatch}</h3>
 <p>宝石と守護神に共鳴するとき、あなたの心はこんな旋律を奏でます。<br>これは人生全般でのあなたの使命・役割を表しています。その旋律は―<br><br>
 ${toneCatchL ?? catchcopy ?? ""}</p>
 
@@ -218,8 +218,8 @@ ${toneCatchL ?? catchcopy ?? ""}</p>
   if ($("actionText")) {
     $("actionText").innerHTML = `
       <div class="result-section">
-　　　　<p class="jewel">あなたの中に眠る宝石</p>
-        <p class="heading">${soulJewel}</p>
+　　　　<h2 class="jewel">あなたの中に眠る宝石</h2>
+        <h3 class="heading">${soulJewel}</h3>
         <p class="desc">${actionText}</p>
       </div>
     `;

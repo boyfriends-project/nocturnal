@@ -81,7 +81,7 @@
     for (const el of byId('solarNumber').children) block(el.innerText,33,'#f0e9dd',true);
     const artTop = y;
     y += 564;
-    for (const el of document.querySelectorAll('#result-panel .result-section:not(#bfMessage) p')) {
+    for (const el of document.querySelectorAll('#result-panel .result-section:not(#bfMessage) :is(p,h2,h3)')) {
       const title = el.classList.contains('jewel');
       const heading = el.classList.contains('heading');
       y += title?46:heading?16:0;
