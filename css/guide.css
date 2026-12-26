@@ -8,6 +8,8 @@
 #inner .story h2{margin-top:2em;padding-left:18px;border-left:2px solid #c5a46d}
 .portrait,.origin{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:7%;padding:5%;text-align:left;background:linear-gradient(90deg,#10182ff7,#10182fe6 60%,#14132f80),url(../assets/night.webp) center/cover;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-10px;margin:40px auto}
 .portrait img,.origin img{width:100%;outline:1px solid #c5a46d;outline-offset:6px}
+.portrait img{border-radius:50%;max-width:300px;justify-self:center}
+.portrait .quote{text-wrap:balance}
 .portrait h1{font-size:clamp(32px,4vw,54px);letter-spacing:.18em;line-height:1.6}
 .portrait h1 span{font-size:15px;letter-spacing:.12em;margin-left:14px;white-space:nowrap}
 .quote{font:clamp(20px,2vw,26px)/1.75 var(--serif);color:var(--gold)}
